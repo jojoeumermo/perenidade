@@ -37,7 +37,18 @@
 }
 
 (origem) {
-	tls /etc/caddy/origem/origem.pem /etc/caddy/origem/origem.key
+	# Authenticated Origin Pulls no nível da zona: só aceita a conexão que trouxer o certificado de cliente que o Cloudflare
+	# apresenta em nome do institutolucia.org. Esse certificado foi assinado pela autoridade própria em aop-ca.pem (instalar.sh
+	# copia para /etc/caddy/origem/), e a chave dessa autoridade foi destruída depois de assinar. Sem isso, qualquer conta do
+	# Cloudflare poderia apontar um domínio para o IP da VPS e passar pelo firewall. O certificado do cliente vence em 28/11/2031:
+	# antes disso, gerar uma autoridade e um certificado novos, subir o certificado no painel (SSL/TLS > Servidor de origem >
+	# Pulls de origem autenticados > Nível da zona) e trocar aop-ca.pem aqui.
+	tls /etc/caddy/origem/origem.pem /etc/caddy/origem/origem.key {
+		client_auth {
+			mode require_and_verify
+			trust_pool file /etc/caddy/origem/aop-ca.pem
+		}
+	}
 }
 
 www.institutolucia.org {

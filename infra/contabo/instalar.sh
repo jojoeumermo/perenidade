@@ -12,6 +12,9 @@ install -m 644 journald-lucia.conf /etc/systemd/journald.conf.d/90-lucia.conf
 systemctl restart systemd-journald
 
 install -m 644 Caddyfile /etc/caddy/Caddyfile
+# A autoridade que confere o certificado de cliente do Cloudflare (Authenticated Origin Pulls). É pública: só o certificado.
+install -d -m 755 /etc/caddy/origem
+install -m 644 aop-ca.pem /etc/caddy/origem/aop-ca.pem
 mkdir -p /etc/caddy/extra
 mkdir -p /var/log/caddy && chown caddy:caddy /var/log/caddy
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
