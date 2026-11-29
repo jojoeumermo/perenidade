@@ -40,12 +40,13 @@ parcial="$PASTA/.banco-$dia.parcial"
 cifrado="$destino.gpg.parcial"
 trap 'rm -f "$parcial" "$cifrado"' EXIT
 
-# A senha vai para o contêiner por arquivo de ambiente: não aparece na lista de processos da VPS.
+# A senha vai para o contêiner por arquivo de ambiente e o lucia-pg-conexao a entrega ao pg_dump pelo PGPASSWORD: nem a
+# senha nem a BANCO_URL aparecem na linha de comando (ps). Antes, a URL inteira, com a senha, ia como argumento do pg_dump.
 # Os sais e segredos ficam de fora da cópia (vai só a tabela vazia): com o sal da hora ou do dia junto, quem tivesse a cópia
 # testaria todos os endereços de rede e ligaria cada resumo a um endereço. Ao restaurar, o apelido do Fediverso ganha
 # segredo novo e a chave da tarefa automática (interno.segredos) é posta de novo pelo SQL Editor.
-if ! docker run --rm --network host --env-file "$SEGREDO" "$IMAGEM" \
-     sh -c 'exec pg_dump --dbname="$BANCO_URL" --format=custom --compress=6 --no-owner --no-privileges \
+if ! docker run --rm --network host --env-file "$SEGREDO" -v /usr/local/sbin/lucia-pg-conexao:/lucia-pg-conexao:ro "$IMAGEM" /lucia-pg-conexao \
+     sh -c 'exec pg_dump --dbname="$PG_URL_SEM_SENHA" --format=custom --compress=6 --no-owner --no-privileges \
        --exclude-table-data=interno.origem_segredo --exclude-table-data=interno.origem_sal --exclude-table-data=interno.vale_sal \
        --exclude-table-data=interno.rede_fed_apelido_segredo --exclude-table-data=interno.segredos' > "$parcial"; then
   echo "ERRO: o pg_dump falhou (veja as linhas acima). Nenhuma cópia nova foi guardada."

@@ -59,6 +59,8 @@ systemctl enable --now lucia-fediverso.timer
 # Cópia diária do banco. A configuração e o segredo ficam fora do repositório; sem eles, a rodada falha e aparece em
 # `systemctl --failed`.
 install -m 700 backup-banco.sh /usr/local/sbin/lucia-backup-banco
+# Tira a senha da BANCO_URL e a entrega ao pg_dump pelo PGPASSWORD (backup-banco.sh monta este arquivo no contêiner).
+install -m 755 pg-conexao.sh /usr/local/sbin/lucia-pg-conexao
 install -m 644 lucia-backup-banco.service lucia-backup-banco.timer /etc/systemd/system/
 docker pull -q "$(sed -n 's/^IMAGEM=//p' backup-banco.sh)"
 # A cópia de fora (R2), disparada pela cópia do banco. Sem /etc/lucia/copia-externa.env ou sem a chave pública das cópias, ela

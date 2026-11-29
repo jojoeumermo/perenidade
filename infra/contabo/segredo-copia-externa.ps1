@@ -31,12 +31,25 @@ $remoto = @'
 set -e
 f=/etc/lucia/copia-externa.env
 novo=$(mktemp); trap 'rm -f "$novo"' EXIT
-while IFS= read -r l || [ -n "$l" ]; do printf '%s\n' "${l%$'\r'}" >> "$novo"; done
+# Lê exatamente as 4 linhas: não depende do fim da entrada (o PowerShell 5.1 não fechava a entrada e isto travava).
+head -n 4 | tr -d '\r' > "$novo"
+[ "$(wc -l < "$novo")" -eq 4 ] || { echo "Chegaram menos de 4 linhas. Nada foi gravado."; exit 1; }
 install -m 600 -o root -g root "$novo" "$f"
 echo "Credenciais gravadas na VPS."
 systemctl start lucia-copia-externa.service && echo "Cópia de fora enviada e conferida." || { echo "A cópia de fora FALHOU:"; journalctl -u lucia-copia-externa -n 15 --no-pager -o cat; exit 1; }
 '@
-($linhas -join "`n") | ssh -o BatchMode=yes $vps $remoto.Replace("`r", "")
+# O script remoto vai em base64 (sem briga de aspas no Windows) e as credenciais vão pela entrada, que é FECHADA de forma
+# explícita. Antes, "texto | ssh" no PowerShell 5.1 nunca fechava a entrada e o lado da VPS esperava para sempre.
+$b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remoto.Replace("`r", "")))
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = "ssh"
+$psi.Arguments = "-o BatchMode=yes $vps `"s=`$(mktemp); echo $b64 | base64 -d > `$s; bash `$s; r=`$?; rm -f `$s; exit `$r`""
+$psi.UseShellExecute = $false
+$psi.RedirectStandardInput = $true
+$p = [System.Diagnostics.Process]::Start($psi)
+foreach ($l in $linhas) { $p.StandardInput.Write($l + "`n") }
+$p.StandardInput.Close()
 $linhas = $null
+$p.WaitForExit()
 Write-Host ""
-Write-Host "Pronto. Pode voltar para a conversa." -ForegroundColor Green
+if ($p.ExitCode -eq 0) { Write-Host "Pronto. Pode voltar para a conversa." -ForegroundColor Green } else { Write-Host "Nao deu certo (codigo $($p.ExitCode)). Volte para a conversa." -ForegroundColor Red; exit 1 }
