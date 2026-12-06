@@ -568,6 +568,10 @@
 .app-atalho-enem {
   margin: 1rem 1rem 0;
 }
+/* A porta do painel interno no alto da aba Eu (components/app/ContaNoEu.tsx). */
+.app-conta-eu {
+  margin: 1rem 1rem 0;
+}
 
 /* ───── A jornada de estudo: disciplina, trilha, aula ───── */
 .app-vazio {

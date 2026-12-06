@@ -20,6 +20,7 @@ import { ligado } from "@/lib/recursos";
 import { textosDoEstudo } from "@/lib/textos-estudo";
 import { textosDoAppNovo } from "@/components/app/textos-app";
 import { EuDoApp as ResumoDoEu } from "@/components/app/eu";
+import { ContaNoEu } from "@/components/app/ContaNoEu";
 
 export const revalidate = 3600;
 
@@ -38,6 +39,7 @@ export default async function EuDoApp({ params }: PageProps<"/[lang]/app/eu">) {
         <h1>{s.meuEstudo.titulo}</h1>
         <p>{n.euLead}</p>
       </header>
+      <ContaNoEu />
       <Untranslated lang={lang} t={t} show={!traduzido} />
       <ResumoDoEu s={s.meuEstudo} />
       {ligado("enem-curso") && (
