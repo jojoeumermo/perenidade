@@ -664,6 +664,12 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* Com a Escola ligada o site tem uma barra de baixo própria (BottomNav: Início, Estudar, Meu estudo, Campus, Buscar). No app a
+   barra é a do shell (nav.shell-abas); as duas juntas faziam barra dupla. No app só a do shell fica. */
+:root[data-app] nav.abas-do-celular:not(.shell-abas) {
+  display: none;
+}
+
 /* O leitor da aula: sem barra de abas; a barra fixa de concluir fica no lugar dela. */
 :root[data-app] body:has(.app-aula) .shell-abas,
 /* Com a Escola ligada a barra de baixo do site também existe (BottomNav); no leitor da aula ela some junto com a do app. */
