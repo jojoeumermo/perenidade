@@ -1058,10 +1058,15 @@
           }
         ]
       },
-      "credito": "Textos: site oficial da Casa de Cultura de Jacarepaguá (casadeculturajpa.com.br), resumidos e adaptados pelo Instituto Lúcia. Foto da fachada: enviada pelo Jonathan, de fonte pública; autor e autorização de uso a confirmar com a Casa. Sem a logo oficial por enquanto. A página não mostra pessoas.",
+      "credito": "Textos: site oficial da Casa de Cultura de Jacarepaguá (casadeculturajpa.com.br), resumidos e adaptados pelo Instituto Lúcia. Foto da fachada: enviada pelo Jonathan, de fonte pública; autor e autorização de uso a confirmar com a Casa. Logo: a do site oficial da Casa (casadeculturajpa.com.br); autorização de uso a confirmar. A página não mostra pessoas.",
       "capa": {
         "src": "/territorios/casa-de-cultura-jacarepagua/fachada.webp",
         "alt": "Fachada da Casa de Cultura de Jacarepaguá: casarão baixo de telhado vermelho, com o letreiro \"Casa de Cultura de JPA\" pintado em branco sobre preto, grade de ferro na frente e grafites na parede"
+      },
+      "logo": {
+        "src": "/territorios/casa-de-cultura-jacarepagua/logo.webp",
+        "alt": "Logo da Casa de Cultura de Jacarepaguá: o contorno de uma casa em ocre e, dentro dele, o nome \"Casa de Cultura de JPA\" em letra serifada cor de telha",
+        "credito": "Logo do site oficial da Casa"
       }
     }
   ]

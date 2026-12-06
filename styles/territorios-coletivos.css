@@ -1145,9 +1145,17 @@
   }
 }
 
-/* ——— Casa de Cultura de Jacarepaguá: o casarão de memória ——— */
+/* ——— Casa de Cultura de Jacarepaguá: o casarão de memória ———
+   Paleta tirada da logo da Casa: o ocre da casinha (#e7940d), o cor de telha das letras (#933215), mais o verde-azulado
+   do azulejo da fachada e o creme da parede caiada. A capa segue o cartão vermelho da exposição O Sertão Carioca. */
 [data-identidade="casa"] {
   --col-letra: var(--letra-casa), "Trajan Pro", "Times New Roman", serif;
+  --casa-ocre: #e7940d;
+  --casa-telha: #933215;
+  --casa-vermelho: #b3251b;
+  --casa-azulejo: #1d5c5e;
+  --casa-serifa: var(--font-serif, Georgia), Georgia, serif;
+  --casa-mono: var(--font-mono, ui-monospace), ui-monospace, monospace;
 }
 [data-identidade="casa"] .col-h2,
 [data-identidade="casa"] .col-h3 {
@@ -1160,94 +1168,130 @@
   width: 4.5rem;
   height: 4px;
   margin-top: 0.9rem;
-  background: repeating-linear-gradient(90deg, var(--col-destaque) 0 0.9rem, #1d5c5e 0.9rem 1.8rem);
+  background: repeating-linear-gradient(90deg, var(--casa-ocre) 0 0.9rem, var(--casa-azulejo) 0.9rem 1.8rem);
+  transform-origin: left;
 }
-/* A parede caiada da abertura: creme com um brilho de sol numa quina. */
-[data-identidade="casa"] .col-abertura {
-  background:
-    radial-gradient(60% 55% at 85% 10%, rgb(255 255 255 / 0.55), transparent 70%),
-    var(--col-fundo);
-  border-bottom: 3px solid var(--col-tinta);
+
+/* A abertura: a parede do casarão em marrom-café, com a luz do fim de tarde (ocre) passando devagar. Aqui dentro as cores
+   se invertem: creme de tinta sobre o escuro. */
+[data-identidade="casa"] .casa-abertura {
+  --col-tinta: #f6ead2;
+  --col-rotulo: var(--casa-ocre);
+  background: #2a1810;
+  color: #f6ead2;
+}
+.casa-sol {
+  position: absolute;
+  inset: -15% -30%;
+  pointer-events: none;
+  background: radial-gradient(34% 50% at 50% 40%, rgb(231 148 13 / 0.3), rgb(231 148 13 / 0.08) 55%, transparent 75%);
 }
 .casa-nome {
   font-family: var(--col-letra);
-  font-size: clamp(2.2rem, 7.5vw, 4.2rem);
+  font-size: clamp(2.3rem, 9vw, 3.1rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: 0.03em;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--col-destaque);
+  color: #f6ead2;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-/* A faixa do slogan, como a plaquinha de latão de uma sala: fio duplo marrom, cantos retos. */
-.casa-faixa {
-  display: inline-block;
-  border: 3px double var(--col-tinta);
-  background: var(--col-papel);
-  padding: 0.6rem 1.1rem;
+@media (min-width: 768px) {
+  .casa-nome {
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+  }
 }
-.casa-faixa > span {
-  font-family: var(--col-letra);
-  font-size: clamp(1rem, 3.4vw, 1.4rem);
+/* O fio de azulejo sob o nome: ocre e verde-azulado, como o filete da fachada. */
+.casa-fio {
+  width: 6rem;
+  height: 5px;
+  margin-top: 1.1rem;
+  background: repeating-linear-gradient(90deg, var(--casa-ocre) 0 1rem, #3d9a9c 1rem 2rem);
+}
+.casa-slogan {
+  margin-top: 1.4rem;
+  font-family: var(--casa-serifa);
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+  font-style: italic;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  line-height: 1.25;
+  color: #f2b04a;
 }
-/* A foto da fachada em moldura de museu: fio marrom, sombra suave e a faixa de azulejo no pé. */
-.casa-foto {
+.casa-texto {
+  max-width: 33rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #e8d9ba;
+}
+.casa-endereco {
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: #cdb68a;
+}
+/* Os botões, na tinta da abertura: cheio em ocre, vazado em creme. */
+[data-identidade="casa"] .casa-abertura .col-botao-cheio {
+  border-color: var(--casa-ocre);
+  background: var(--casa-ocre);
+  color: #2a1810;
+}
+[data-identidade="casa"] .casa-abertura .col-botao-vazado {
+  border-color: #f6ead2;
+  color: #f6ead2;
+}
+[data-identidade="casa"] .casa-abertura .col-legenda {
+  color: #cdb68a;
+}
+/* O visual da direita: a logo da Casa no cartão quadrado creme, sombra dura ocre. */
+.casa-selo {
   margin: 0;
+}
+.casa-selo-cartao {
+  background: #f6ead2;
+  border: 3px solid #f6ead2;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  box-shadow: 10px 10px 0 var(--casa-ocre);
+  transform: rotate(-1deg);
+  margin: 0.4rem 12px 0 0;
+}
+/* A foto da fachada, em faixa logo abaixo do letreiro (como o cartaz das outras páginas), limpa, sem nada por cima. */
+.casa-faixa-foto {
+  margin: 0;
+  border-bottom: 3px solid var(--col-tinta);
+  background: var(--col-papel);
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem;
+}
+.casa-faixa-foto > div {
+  overflow: hidden;
+  margin-inline: auto;
+  max-width: 46rem;
   border: 3px solid var(--col-tinta);
-  background: #fbf3e3;
   box-shadow: 8px 8px 0 rgb(59 34 22 / 0.28);
 }
-.casa-placa {
-  position: relative;
-  margin: -1.2rem 1.2rem 0;
-  border: 3px double var(--col-tinta);
-  background: var(--col-papel);
-  padding: 1.1rem 1rem 1rem;
-  text-align: center;
-  box-shadow: 5px 5px 0 rgb(59 34 22 / 0.2);
+.casa-faixa-foto figcaption {
+  margin: 1.1rem auto 0;
+  max-width: 46rem;
 }
-.casa-placa-nome {
-  font-family: var(--col-letra);
-  font-size: clamp(1.1rem, 3.6vw, 1.5rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--col-tinta);
-}
-.casa-placa-fio {
-  width: 5rem;
-  height: 3px;
-  margin: 0.7rem auto;
-  background: var(--col-destaque);
-}
-.casa-placa-endereco {
-  font-family: var(--col-letra);
-  font-size: 0.82rem;
-  font-weight: 600;
-  font-style: normal;
-  line-height: 1.55;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--col-tinta);
-}
-/* A faixa de azulejo no pé da parede: ladrilho creme com a flor verde-azulada de quatro pétalas. */
+
+/* A faixa de azulejo no pé da abertura: ladrilho creme, flor verde-azulada e miolo ocre. */
 .casa-azulejos {
   display: block;
   height: 2.6rem;
   border-top: 3px solid var(--col-tinta);
   background:
-    radial-gradient(circle at 50% 50%, #1d5c5e 0 18%, transparent 19%),
-    radial-gradient(circle at 0 0, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
-    radial-gradient(circle at 100% 0, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
-    radial-gradient(circle at 0 100%, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
-    radial-gradient(circle at 100% 100%, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
+    radial-gradient(circle at 50% 50%, var(--casa-ocre) 0 9%, transparent 10%),
+    radial-gradient(circle at 0 0, var(--casa-azulejo) 0 22%, transparent 23%),
+    radial-gradient(circle at 100% 0, var(--casa-azulejo) 0 22%, transparent 23%),
+    radial-gradient(circle at 0 100%, var(--casa-azulejo) 0 22%, transparent 23%),
+    radial-gradient(circle at 100% 100%, var(--casa-azulejo) 0 22%, transparent 23%),
     #f4ead6;
   background-size: 2.6rem 2.6rem;
 }
+
 [data-identidade="casa"] .col-citacao,
 [data-identidade="casa"] .col-trilha-cartao {
   border-color: var(--col-tinta);
@@ -1256,4 +1300,130 @@
 [data-identidade="casa"] .col-letreiro .letreiro-trilho {
   font-family: var(--col-letra);
   letter-spacing: 0.08em;
+}
+[data-identidade="casa"] .col-linha {
+  border-left-color: var(--casa-ocre);
+}
+[data-identidade="casa"] .col-linha > li::before {
+  background: var(--casa-telha);
+}
+
+/* Os efeitos da Casa (todos em CSS; só transform, opacity, clip-path e background-position; parados no modo leve e para
+   quem pede menos movimento):
+   1. a luz do fim de tarde cruza a parede;  2. a foto da fachada abre como cortina ao rolar e depois respira num zoom lento;
+   3. o cartão da logo assenta, como placa pendurada, e no hover levanta;  4. o azulejo desliza, como a Rota a Pé;
+   5. o letreiro ganha o brilho de uma lanterna passando;  6. cada seção aparece ao rolar e o fio de azulejo do título se
+   desenha;  7. cartões da linha do tempo e temas levantam no hover. */
+@keyframes casa-sol-passa {
+  from {
+    transform: translateX(-14%);
+  }
+  to {
+    transform: translateX(14%);
+  }
+}
+@keyframes casa-cortina {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes casa-respira {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes casa-assenta {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) rotate(-3.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1deg);
+  }
+}
+@keyframes casa-azulejo-anda {
+  to {
+    background-position: -5.2rem 0;
+  }
+}
+@keyframes casa-lanterna {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+@keyframes casa-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes casa-fio-desenha {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-light]) .casa-sol {
+    animation: casa-sol-passa 22s ease-in-out infinite alternate;
+  }
+  :root:not([data-light]) .casa-faixa-foto > div {
+    animation: casa-cortina linear both;
+    animation-timeline: view();
+    animation-range: entry 0px entry 320px;
+  }
+  :root:not([data-light]) .casa-faixa-foto img {
+    animation: casa-respira 24s ease-in-out infinite alternate;
+  }
+  :root:not([data-light]) .casa-selo-cartao {
+    animation: casa-assenta 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transition: transform 0.35s ease;
+  }
+  :root:not([data-light]) .casa-selo-cartao:hover {
+    transform: rotate(1deg) translateY(-6px);
+  }
+  :root:not([data-light]) .casa-azulejos {
+    animation: casa-azulejo-anda 16s linear infinite;
+  }
+  :root:not([data-light]) [data-identidade="casa"] .col-letreiro {
+    background-image: linear-gradient(105deg, transparent 38%, rgb(231 148 13 / 0.34) 50%, transparent 62%);
+    background-size: 240% 100%;
+    animation: casa-lanterna 7s linear infinite;
+  }
+  :root:not([data-light]) [data-identidade="casa"] :is(.col-programa, .col-linha > li, .col-tema, .col-citacao) {
+    transition: transform 0.25s ease;
+  }
+  :root:not([data-light]) [data-identidade="casa"] :is(.col-programa, .col-linha > li, .col-tema, .col-citacao):hover {
+    transform: translateY(-4px);
+  }
+  /* Aparecer ao rolar: sem JavaScript, pela linha do tempo da própria rolagem (onde o navegador não tem, a seção já está
+     lá, visível). */
+  @supports (animation-timeline: view()) {
+    :root:not([data-light]) [data-identidade="casa"] .col-sec .col-miolo {
+      animation: casa-aparece linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 260px;
+    }
+    :root:not([data-light]) [data-identidade="casa"] .col-h2::after {
+      animation: casa-fio-desenha linear both;
+      animation-timeline: view();
+      animation-range: entry 40px entry 240px;
+    }
+  }
 }

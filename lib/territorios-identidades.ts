@@ -29,9 +29,9 @@ export const IDENTIDADES = {
   // Quebrada Fênix: moda autoral e sustentável de Guarulhos. O preto da logo tribal de chamas e da passarela do A-SOL,
   // o vermelho vivo e o rosa dos looks, o branco da renda e o azul do denim reconstruído.
   fenix: { fundo: "#131011", papel: "#251a1d", tinta: "#f5ece1", destaque: "#ff5348", rotulo: "#ff8fa3", botaoTexto: "#131011", acentos: ["#ff5348", "#ff8fa3", "#f5ece1", "#7fa7d9"] },
-  // Casa de Cultura de Jacarepaguá: o casarão de memória. O creme da parede caiada, o terracota da telha e da placa, o
+  // Casa de Cultura de Jacarepaguá: o casarão de memória. O creme da parede caiada, o terracota da telha e das letras da logo (#933215, medido no arquivo da Casa), o ocre da casinha da logo, o
   // marrom-café da madeira da porta e o verde-azulado dos azulejos de fachada. Tema claro (os outros são escuros).
-  casa: { fundo: "#f4ead6", papel: "#e9dabb", tinta: "#3b2216", destaque: "#9a3b1b", rotulo: "#8a3416", botaoTexto: "#fbf3e3", acentos: ["#9a3b1b", "#1d5c5e", "#6b4a00"] },
+  casa: { fundo: "#f4ead6", papel: "#e9dabb", tinta: "#3b2216", destaque: "#933215", rotulo: "#8a3416", botaoTexto: "#fbf3e3", acentos: ["#933215", "#1d5c5e", "#6b4a00"] },
 } as const;
 
 export type Visual = keyof typeof IDENTIDADES;
