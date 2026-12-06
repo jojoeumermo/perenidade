@@ -305,44 +305,63 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
       )}
 
       {visual === "casa" && (
-        /* Casa de Cultura de Jacarepaguá: o casarão de memória. A abertura é a foto real da fachada, em moldura
-           de museu com faixa de azulejo, e a placa com o nome e o endereço embaixo (sem logo oficial por enquanto). */
-        <section className="col-abertura relative overflow-hidden">
-          <div className="relative mx-auto grid max-w-[78rem] items-center gap-12 px-4 pt-10 pb-16 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:pt-16 md:pb-20">
-            <div className="min-w-0">
-              <p className="col-selo">{numero}</p>
-              <h1 className="casa-nome mt-6">{territorio.nome}</h1>
-              {territorio.slogan && (
-                <p className="casa-faixa mt-7">
-                  <span>{territorio.slogan}</span>
-                </p>
-              )}
-              {territorio.lema && <p className="col-meta mt-6">{territorio.lema}</p>}
-              <div className="mt-8 flex flex-wrap gap-3">
-                {seguir}
-                {doSite}
-              </div>
-              {aviso}
-            </div>
-            <div className="relative mx-auto w-full max-w-[34rem]">
-              {/* A foto de verdade da fachada, em moldura de museu, com a placa de nome e endereço embaixo. */}
-              <figure className="casa-foto">
-                {territorio.capa && <Image src={territorio.capa.src} alt={territorio.capa.alt} width={739} height={415} priority sizes="(min-width: 768px) 34rem, 92vw" className="block h-auto w-full" />}
-                <span aria-hidden className="casa-azulejos" />
-              </figure>
-              {territorio.endereco && (
-                <div className="casa-placa">
-                  <p className="casa-placa-nome">{territorio.nome}</p>
-                  <p className="casa-placa-fio" aria-hidden />
-                  <address className="casa-placa-endereco">
+        /* Casa de Cultura de Jacarepaguá: uma só composição, sem nada por cima de nada. À esquerda a capa, no molde do
+           cartão da exposição O Sertão Carioca (vermelho, hachura, serifada, campos pequenos em caixa alta); à direita a
+           foto limpa da fachada e, embaixo dela, a logo da Casa no cartão quadrado e os botões. No pé, a faixa de azulejo
+           da fachada, que anda devagar como a Rota a Pé. */
+        <section className="col-abertura casa-abertura relative overflow-hidden">
+          <span aria-hidden className="casa-sol" />
+          <div className="casa-palco relative mx-auto max-w-[78rem] px-4 pt-10 pb-14 sm:px-8 md:pt-14 md:pb-16">
+            <div className="casa-capa">
+              <p className="casa-capa-topo">
+                <span>{numero}</span>
+                <span>Taquara · RJ</span>
+              </p>
+              <div>
+                <h1 className="casa-nome">{territorio.nome}</h1>
+                <p className="casa-capa-fio" aria-hidden />
+                {territorio.slogan && <p className="casa-capa-slogan">{territorio.slogan}</p>}
+                {territorio.endereco && (
+                  <address className="casa-capa-endereco">
                     {territorio.endereco.rua}
                     <br />
                     {territorio.endereco.bairro} · {territorio.endereco.cidade}
                   </address>
-                </div>
+                )}
+              </div>
+              <p className="casa-capa-pe">
+                <span>Pelo coletivo</span>
+                <span>@{territorio.instagram}</span>
+              </p>
+            </div>
+            <figure className="casa-fachada">
+              <div className="casa-fachada-moldura">
+                {territorio.capa && <Image src={territorio.capa.src} alt={territorio.capa.alt} width={739} height={415} priority sizes="(min-width: 768px) 44rem, 92vw" className="block h-auto w-full" />}
+              </div>
+              <figcaption className="col-legenda mt-3">A fachada da Casa, na Taquara · {territorio.endereco?.cidade}</figcaption>
+            </figure>
+            <div className="casa-rodape">
+              {territorio.logo && (
+                <figure className="casa-selo">
+                  <div className="casa-selo-cartao">
+                    <Image src={territorio.logo.src} alt={territorio.logo.alt} width={512} height={512} priority sizes="11rem" className="block h-auto w-full" />
+                  </div>
+                  <figcaption className="col-legenda mt-3">
+                    {territorio.logo.credito} · @{territorio.instagram}
+                  </figcaption>
+                </figure>
               )}
+              <div className="min-w-0">
+                {territorio.lema && <p className="col-meta">{territorio.lema}</p>}
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {seguir}
+                  {doSite}
+                </div>
+                {aviso}
+              </div>
             </div>
           </div>
+          <span aria-hidden className="casa-azulejos" />
         </section>
       )}
 

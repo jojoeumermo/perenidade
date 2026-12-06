@@ -113,7 +113,7 @@ ok("NoizOcupa e Kamikaze preenchidos com o perfil: imagens existem, em WebP, com
 
 // T20 (06/11/2026): cada coletivo com o seu desenho, a logo na abertura e dois coletivos novos.
 const comVisual = dados.filter((t) => t.visual);
-// A Casa de Cultura de Jacarepaguá ainda não cedeu a logo oficial: ela fica de fora dos testes de logo.
+// A logo da Casa de Cultura de Jacarepaguá é a do site oficial deles (512 px, sem versão 1920) e o crédito é outro.
 const comLogo = comVisual.filter((t) => t.visual !== "casa");
 
 ok("Desordem e noismemo studios: territórios novos com Instagram e visual próprio", () => {
@@ -197,7 +197,7 @@ ok("Oriki Futuro: sexto território, com identidade própria e o conteúdo do po
   assert.match(o.credito, /arte do território é conceitual/, "crédito da arte conceitual");
 });
 
-ok("Casa de Cultura de Jacarepaguá: território nº 8, visual casa, links oficiais, sem pessoas e sem logo", () => {
+ok("Casa de Cultura de Jacarepaguá: território nº 8, visual casa, links oficiais, sem pessoas e logo do site oficial", () => {
   const c = por("casa-de-cultura-jacarepagua");
   assert.ok(c, "território ausente");
   assert.equal(c.nome, "Casa de Cultura de Jacarepaguá");
@@ -207,7 +207,10 @@ ok("Casa de Cultura de Jacarepaguá: território nº 8, visual casa, links ofici
   assert.equal(c.instagram, "casadeculturajpa");
   assert.equal(c.site.url, "https://casadeculturajpa.com.br/");
   assert.deepEqual(c.pessoas, []);
-  assert.equal(c.logo, undefined, "sem logo oficial por enquanto");
+  assert.equal(c.logo.src, "/territorios/casa-de-cultura-jacarepagua/logo.webp");
+  assert.ok(fs.existsSync(path.join(raiz, "public", c.logo.src)), "logo da Casa");
+  assert.ok(fs.statSync(path.join(raiz, "public", c.logo.src)).size < 100_000, "logo da Casa leve");
+  assert.ok(c.logo.alt.length > 20 && c.logo.credito, "alt e crédito da logo");
   assert.equal(c.endereco.rua, "Rua Alberto Soares Sampaio, 72");
   assert.equal(c.endereco.bairro, "Taquara");
   assert.ok(c.marcos.itens.length >= 3);
@@ -216,13 +219,15 @@ ok("Casa de Cultura de Jacarepaguá: território nº 8, visual casa, links ofici
   for (const termo of ["Centro de Memória", "O Sertão Carioca", "Casa do Artesão", "Rota a Pé"]) assert.ok(todo.includes(termo), termo);
   assert.doesNotMatch(todo, /Alexandra|Luciliane|Malu|Teca/, "a página não mostra pessoas");
   const pagina = ler("components", "territorios", "PaginaDoColetivo.tsx");
-  assert.match(pagina, /className="casa-placa"/);
+  assert.doesNotMatch(pagina, /casa-placa/, "nada de placa sobreposta à foto");
+  assert.match(pagina, /className="casa-capa"/);
+  assert.match(pagina, /className="casa-selo"/);
   assert.match(c.capa.src, /^\/territorios\/casa-de-cultura-jacarepagua\/fachada\.webp$/);
   assert.ok(fs.existsSync(path.join(raiz, "public", c.capa.src)), "foto da fachada");
   assert.ok(c.capa.alt.length > 30, "alt da foto");
   assert.match(pagina, /rel="noopener noreferrer" target="_blank"/);
   const css = ler("styles", "territorios-coletivos.css");
-  for (const cl of [".casa-foto", ".casa-azulejos"]) assert.match(css, new RegExp(cl.replace(".", "\\.") + " \\{"), cl);
+  for (const cl of [".casa-capa", ".casa-fachada-moldura", ".casa-selo-cartao", ".casa-azulejos"]) assert.match(css, new RegExp(cl.replace(".", "\\.") + " \\{"), cl);
   const ids = ler("lib", "territorios-identidades.ts");
   assert.match(ids, /\bcasa: \{ fundo: "#f4ead6"/);
 });
