@@ -846,7 +846,7 @@ function Mesa({ me, resumo, recarregar, ir, secoes, acompanha }: { me: Me; resum
         </p>
       )}
       {voluntario ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Suas funções">
+        <ul className="flex flex-wrap gap-1.5 max-sm:hidden" aria-label="Suas funções">
           {porNivel(me.papeis).map((papel) => (
             <li key={papel.id} title={oQueFaz[papel.papel]} className="pn-etiqueta">
               <strong>{papeis[papel.papel]}</strong>

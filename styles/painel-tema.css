@@ -2703,6 +2703,9 @@ html[data-escrita-foco="1"] #painel-corpo {
     justify-content: center;
     width: 2.25rem;
     padding: 0;
+    /* No celular a lupa é um ícone solto como os outros da barra, sem o quadro grande em volta. */
+    border-color: transparent;
+    background: transparent;
   }
   .pn-barra-dir .pn-botao-principal {
     width: 2rem;
