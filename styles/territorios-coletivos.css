@@ -1144,3 +1144,178 @@
     animation: fenix-nome-brasa 2.8s ease-in-out infinite alternate;
   }
 }
+
+/* ——— Casa de Cultura de Jacarepaguá: o casarão de memória ——— */
+[data-identidade="casa"] {
+  --col-letra: var(--letra-casa), "Trajan Pro", "Times New Roman", serif;
+}
+[data-identidade="casa"] .col-h2,
+[data-identidade="casa"] .col-h3 {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+[data-identidade="casa"] .col-h2::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 4px;
+  margin-top: 0.9rem;
+  background: repeating-linear-gradient(90deg, var(--col-destaque) 0 0.9rem, #1d5c5e 0.9rem 1.8rem);
+}
+/* A parede caiada da abertura: creme com um brilho de sol numa quina. */
+[data-identidade="casa"] .col-abertura {
+  background:
+    radial-gradient(60% 55% at 85% 10%, rgb(255 255 255 / 0.55), transparent 70%),
+    var(--col-fundo);
+  border-bottom: 3px solid var(--col-tinta);
+}
+.casa-nome {
+  font-family: var(--col-letra);
+  font-size: clamp(2.2rem, 7.5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--col-destaque);
+  text-wrap: balance;
+}
+/* A faixa do slogan, como a plaquinha de latão de uma sala: fio duplo marrom, cantos retos. */
+.casa-faixa {
+  display: inline-block;
+  border: 3px double var(--col-tinta);
+  background: var(--col-papel);
+  padding: 0.6rem 1.1rem;
+}
+.casa-faixa > span {
+  font-family: var(--col-letra);
+  font-size: clamp(1rem, 3.4vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* A fachada: o frontão de telha (um triângulo), a parede, a placa, as aberturas e a faixa de azulejo. */
+.casa-fachada {
+  position: relative;
+  filter: drop-shadow(8px 8px 0 rgb(59 34 22 / 0.28));
+}
+.casa-telhado {
+  display: block;
+  height: 5.5rem;
+  margin-inline: -1.2rem;
+  background: repeating-linear-gradient(0deg, #9a3b1b 0 0.55rem, #7f2f14 0.55rem 0.7rem);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.casa-parede {
+  position: relative;
+  border: 3px solid var(--col-tinta);
+  background: #fbf3e3;
+  padding: 1.6rem 1.4rem 0;
+}
+.casa-placa {
+  border: 3px double var(--col-tinta);
+  background: var(--col-papel);
+  padding: 1.1rem 1rem 1rem;
+  text-align: center;
+}
+.casa-placa-nome {
+  font-family: var(--col-letra);
+  font-size: clamp(1.1rem, 3.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--col-tinta);
+}
+.casa-placa-fio {
+  width: 5rem;
+  height: 3px;
+  margin: 0.7rem auto;
+  background: var(--col-destaque);
+}
+.casa-placa-endereco {
+  font-family: var(--col-letra);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.55;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--col-tinta);
+}
+.casa-aberturas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+.casa-janela {
+  display: block;
+  flex: 1;
+  height: 5.2rem;
+  border: 3px solid var(--col-tinta);
+  background:
+    linear-gradient(var(--col-tinta), var(--col-tinta)) center / 3px 100% no-repeat,
+    linear-gradient(var(--col-tinta), var(--col-tinta)) center / 100% 3px no-repeat,
+    #1d5c5e;
+}
+.casa-porta {
+  display: block;
+  flex: 1.15;
+  height: 7.4rem;
+  border: 3px solid var(--col-tinta);
+  border-bottom: 0;
+  border-radius: 3.4rem 3.4rem 0 0;
+  background:
+    linear-gradient(90deg, transparent 49%, #251409 49% 51%, transparent 51%),
+    #5a3320;
+}
+/* A faixa de azulejo no pé da parede: ladrilho creme com a flor verde-azulada de quatro pétalas. */
+.casa-azulejos {
+  display: block;
+  height: 2.6rem;
+  margin-inline: -1.4rem;
+  border-top: 3px solid var(--col-tinta);
+  background:
+    radial-gradient(circle at 50% 50%, #1d5c5e 0 18%, transparent 19%),
+    radial-gradient(circle at 0 0, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
+    radial-gradient(circle at 100% 0, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
+    radial-gradient(circle at 0 100%, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
+    radial-gradient(circle at 100% 100%, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
+    #f4ead6;
+  background-size: 2.6rem 2.6rem;
+}
+/* A linha do tempo das áreas: fio vertical terracota e um nó (azulejo) por parada. */
+.casa-linha {
+  position: relative;
+  max-width: 44rem;
+  margin: 2.5rem 0 0;
+  padding: 0 0 0 2.2rem;
+  list-style: none;
+  border-left: 4px solid var(--col-destaque);
+}
+.casa-parada {
+  position: relative;
+  padding-bottom: 2.4rem;
+}
+.casa-parada:last-child {
+  padding-bottom: 0;
+}
+.casa-no {
+  position: absolute;
+  top: 0.15rem;
+  left: -3.05rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--col-tinta);
+  transform: rotate(45deg);
+}
+[data-identidade="casa"] .col-citacao,
+[data-identidade="casa"] .col-trilha-cartao {
+  border-color: var(--col-tinta);
+  background: #fbf3e3;
+}
+[data-identidade="casa"] .col-letreiro .letreiro-trilho {
+  font-family: var(--col-letra);
+  letter-spacing: 0.08em;
+}

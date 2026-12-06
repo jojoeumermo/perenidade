@@ -113,6 +113,8 @@ ok("NoizOcupa e Kamikaze preenchidos com o perfil: imagens existem, em WebP, com
 
 // T20 (06/11/2026): cada coletivo com o seu desenho, a logo na abertura e dois coletivos novos.
 const comVisual = dados.filter((t) => t.visual);
+// A Casa de Cultura de Jacarepaguá ainda não cedeu a logo oficial: ela fica de fora dos testes de logo.
+const comLogo = comVisual.filter((t) => t.visual !== "casa");
 
 ok("Desordem e noismemo studios: territórios novos com Instagram e visual próprio", () => {
   const d = por("coletivo-desordem");
@@ -195,6 +197,34 @@ ok("Oriki Futuro: sexto território, com identidade própria e o conteúdo do po
   assert.match(o.credito, /arte do território é conceitual/, "crédito da arte conceitual");
 });
 
+ok("Casa de Cultura de Jacarepaguá: território nº 8, visual casa, links oficiais, sem pessoas e sem logo", () => {
+  const c = por("casa-de-cultura-jacarepagua");
+  assert.ok(c, "território ausente");
+  assert.equal(c.nome, "Casa de Cultura de Jacarepaguá");
+  assert.equal(c.numero, 8);
+  assert.equal(dados.indexOf(c), dados.length - 1);
+  assert.equal(c.visual, "casa");
+  assert.equal(c.instagram, "casadeculturajpa");
+  assert.equal(c.site.url, "https://casadeculturajpa.com.br/");
+  assert.deepEqual(c.pessoas, []);
+  assert.equal(c.logo, undefined, "sem logo oficial por enquanto");
+  assert.equal(c.endereco.rua, "Rua Alberto Soares Sampaio, 72");
+  assert.equal(c.endereco.bairro, "Taquara");
+  assert.ok(c.areas.itens.length >= 3);
+  const todo = JSON.stringify(c);
+  for (const termo of ["Centro de Memória", "O Sertão Carioca", "Casa do Artesão", "Rota a Pé"]) assert.ok(todo.includes(termo), termo);
+  assert.doesNotMatch(todo, /Alexandra|Luciliane|Malu|Teca/, "a página não mostra pessoas");
+  const pagina = ler("components", "territorios", "PaginaDoColetivo.tsx");
+  assert.match(pagina, /className="casa-placa"/);
+  assert.match(pagina, /className="casa-linha/);
+  assert.match(pagina, /rel="noopener noreferrer" target="_blank"/);
+  const css = ler("styles", "territorios-coletivos.css");
+  for (const cl of [".casa-fachada", ".casa-telhado", ".casa-azulejos", ".casa-linha"]) assert.match(css, new RegExp(cl.replace(".", "\\.") + " \\{"), cl);
+  const ids = ler("lib", "territorios-identidades.ts");
+  assert.match(ids, /\bcasa: \{ fundo: "#f4ead6"/);
+});
+
+
 ok("cada coletivo com identidade própria tem a sua (nenhum repete o desenho de outro)", () => {
   const visuais = comVisual.map((t) => t.visual);
   assert.equal(new Set(visuais).size, visuais.length);
@@ -207,7 +237,7 @@ ok("cada coletivo com identidade própria tem a sua (nenhum repete o desenho de 
 });
 
 ok("logo de cada coletivo: WebP leve, alt e crédito \"Logo cedida pelo coletivo\"", () => {
-  for (const t of comVisual) {
+  for (const t of comLogo) {
     assert.ok(t.logo, `${t.slug}: sem logo`);
     // 20/11/2026: a logo regenerada ganha o tamanho no nome (logo-1080.webp) para furar os caches (service worker,
     // navegador e Cloudflare) que segurariam a versão antiga no endereço de sempre (logo.webp).
@@ -268,7 +298,7 @@ ok("Na Atividade: a capa da página e do cartão é a logo (SVG, WebP e capa 192
 });
 
 ok("logos em alta: logo-1920.webp de cada coletivo com identidade própria", () => {
-  for (const t of comVisual) {
+  for (const t of comLogo) {
     assert.equal(t.logo.grande, `/territorios/${t.slug}/logo-1920.webp`);
     const f = path.join(raiz, "public", t.logo.grande);
     assert.ok(fs.existsSync(f), t.logo.grande);
@@ -299,10 +329,10 @@ ok("vídeos novos: arquivo local, capa, crédito com o link do reel e player com
 
 ok("redesenho: uma letra por coletivo via next/font e o material de cada mundo no CSS", () => {
   const f = ler("lib", "fontes-coletivos.ts");
-  for (const fonte of ["Titan_One", "Anton", "Rubik_Spray_Paint", "Inter_Tight", "Bungee", "Sedgwick_Ave_Display"]) assert.match(f, new RegExp(fonte));
-  assert.equal((f.match(/preload: false/g) ?? []).length, 6);
+  for (const fonte of ["Titan_One", "Anton", "Rubik_Spray_Paint", "Inter_Tight", "Bungee", "Cinzel", "Sedgwick_Ave_Display"]) assert.match(f, new RegExp(fonte));
+  assert.equal((f.match(/preload: false/g) ?? []).length, 7);
   const css = ler("styles", "territorios-coletivos.css");
-  for (const v of ["noizocupa", "kamikaze", "desordem", "noisme", "oriki", "fenix"]) assert.match(css, new RegExp(`\\[data-identidade="${v}"\\]`));
+  for (const v of ["noizocupa", "kamikaze", "desordem", "noisme", "oriki", "fenix", "casa"]) assert.match(css, new RegExp(`\\[data-identidade="${v}"\\]`));
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /:focus-visible/);
 });

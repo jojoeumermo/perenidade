@@ -43,7 +43,13 @@ export interface Territorio {
    * A identidade visual própria da página (components/territorios/PaginaDoColetivo.tsx, cores em
    * lib/territorios-identidades.ts); sem ela, vale o desenho do Na Atividade.
    */
-  visual?: "noizocupa" | "kamikaze" | "desordem" | "noisme" | "oriki" | "fenix";
+  visual?: "noizocupa" | "kamikaze" | "desordem" | "noisme" | "oriki" | "fenix" | "casa";
+  /** O site oficial do coletivo (abre em outra aba). */
+  site?: { url: string; rotulo: string };
+  /** O endereço de um coletivo que é um lugar (a placa da fachada, na identidade "casa"). */
+  endereco?: { rua: string; bairro: string; cidade: string };
+  /** As áreas de um lugar, em linha do tempo (identidade "casa"). */
+  areas?: { titulo: string; itens: { quando: string; titulo: string; texto: string }[] };
   /** A logo do coletivo (a foto de perfil do Instagram, cedida pela parceria), com o crédito que aparece embaixo dela. */
   logo?: Foto & { credito: string; grande?: string };
   slogan?: string;
