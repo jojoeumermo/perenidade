@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { localePath } from "@/i18n/config";
 import { site } from "@/lib/site";
+import { KEYS, setItem } from "@/lib/storage";
 import { useI18n } from "../I18n";
 import { RAIZ_DO_APP, abaDoEndereco, ehRaizDaAba, type AbaDoApp } from "./modo";
 import { voltarOuSubir } from "./navegacao";
@@ -30,6 +31,15 @@ const ICONES: Record<AbaDoAppNovo, React.ReactNode> = {
   jogos: <path d="M7 8h10a4 4 0 0 1 4 4.2l-.6 3.6a2.4 2.4 0 0 1-4.1 1.3L15 15.5H9l-1.3 1.6a2.4 2.4 0 0 1-4.1-1.3L3 12.2A4 4 0 0 1 7 8zM8 10.5v3M6.5 12h3M16 11.5h.01M18 13h.01" />,
   eu: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5" />,
 };
+
+/** Claro ou escuro, como o botão do alto do site (components/ThemeToggle.tsx): vale em todo o aplicativo e fica guardado. */
+function alternarTema() {
+  const raiz = document.documentElement;
+  const atual = raiz.getAttribute("data-theme") ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const proximo = atual === "dark" ? "light" : "dark";
+  raiz.setAttribute("data-theme", proximo);
+  setItem(KEYS.theme, proximo);
+}
 
 /**
  * A casca da experiência própria do aplicativo instalado (app/[lang]/app/...): barra de cima e abas de baixo NOVAS, sem a
@@ -138,6 +148,12 @@ export function ShellDoApp() {
         )}
         <span ref={tituloRef} className="shell-titulo" aria-hidden={raiz} />
         <span className="shell-acoes">
+          <button type="button" className="shell-icone" onClick={alternarTema} aria-label={t.common.theme} title={t.common.theme} data-alternar-tema="">
+            <svg aria-hidden viewBox="0 0 20 20" className="h-[22px] w-[22px]">
+              <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" />
+            </svg>
+          </button>
           <Link href={localePath(lang, "/app/estudar/buscar")} className="shell-icone" aria-label={n.buscar}>
             <svg aria-hidden viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <circle cx="10.5" cy="10.5" r="6.5" />

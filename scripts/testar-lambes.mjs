@@ -106,6 +106,18 @@ ok("dias comuns: nenhum cartaz reservado a data especial, dias seguidos trocam e
   }
   assert.equal(new Set(comuns).size, comuns.length, "repetiu cartaz em menos de 200 dias");
 });
+ok("cartaz que cita uma data só sai no próprio dia do ano (nem o 17 de outubro em dezembro)", () => {
+  const rx = /\b\d{1,2}º? de (janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i;
+  for (let d = dia(2026, 1, 1); d < dia(2027, 1, 1); d++) {
+    if (cartazDaData(d)) continue;
+    const { item } = cartazDoDia(d);
+    if (rx.test(`${item.pt.texto} ${item.pt.linhas.join(" ")}`)) {
+      const md = new Date(d * 86_400_000).toISOString().slice(5, 10);
+      assert.equal(item.dia, md, `${item.id} (${item.dia}) saiu em ${md}`);
+    }
+  }
+  assert.notEqual(cartazDoDia(dia(2026, 12, 6)).item.dia, "10-17");
+});
 ok("o idioma muda o texto, não o cartaz", () => {
   const pt = lambesDoCartaz("pt");
   const zh = lambesDoCartaz("zh");

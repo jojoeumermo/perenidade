@@ -113,6 +113,13 @@ export function cartazDaData(dia: number): { item: Entrada; numero: number } | n
   return doEstoqueParaAData(dia);
 }
 
+const MESES = "janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
+const CITA_DATA = new RegExp(`\\b\\d{1,2}º? de (${MESES})`, "i");
+/** O cartaz fala de um dia do calendário ("17 de outubro é o dia…"): só faz sentido nesse dia, nunca num dia qualquer. */
+function citaData(item: Entrada): boolean {
+  return CITA_DATA.test(`${item.pt.texto} ${item.pt.linhas.join(" ")}`);
+}
+
 let comuns: { item: Entrada; numero: number }[] | null = null;
 /**
  * Os cartazes dos dias comuns: o estoque inteiro menos os que o estoque reserva para as datas especiais. A conta passa por
@@ -132,7 +139,7 @@ function cartazesComuns(): { item: Entrada; numero: number }[] {
     }
     comuns = todos()
       .map((item, i) => ({ item, numero: i + 1 }))
-      .filter((n) => !reservados.has(n.numero));
+      .filter((n) => !reservados.has(n.numero) && !citaData(n.item));
   }
   return comuns;
 }
@@ -145,6 +152,11 @@ function cartazesComuns(): { item: Entrada; numero: number }[] {
 export function cartazDoDia(dia: number): { item: Entrada; numero: number } {
   const especial = cartazDaData(dia);
   if (especial) return especial;
+  // O cartaz que cita uma data (e só ele) sai no próprio dia do ano; nos outros dias fica de fora da roda.
+  const md = mesEDia(dia);
+  const todosOsCartazes = todos();
+  const daData = todosOsCartazes.findIndex((item) => item.dia === md && citaData(item));
+  if (daData >= 0) return { item: todosOsCartazes[daData], numero: daData + 1 };
   const lista = cartazesComuns();
   return lista[lambeDoDia(dia, lista.length)];
 }

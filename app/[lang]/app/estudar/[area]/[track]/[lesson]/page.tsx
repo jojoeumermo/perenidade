@@ -22,7 +22,7 @@ import { loadLang } from "@/i18n";
 import { defaultLocale, fill, localePath } from "@/i18n/config";
 import { getGlossary, getTrack, requisitosDaAula } from "@/lib/content";
 import { lessonId } from "@/lib/ids";
-import { areaNaEscola } from "@/lib/escola/aulas-abertas";
+import { areaNaEscola, caminhoDaAula } from "@/lib/escola/aulas-abertas";
 import { ligado } from "@/lib/recursos";
 import { lerLexico } from "@/lib/vozes/lexico";
 
@@ -41,8 +41,10 @@ export default async function AulaDoApp({ params }: PageProps<"/[lang]/app/estud
   const { area, track: trackSlug, lesson: lessonSlug } = await params;
   const track = getTrack(trackSlug, lang);
   const index = track?.lessons.findIndex((l) => l.slug === lessonSlug) ?? -1;
+  // As disciplinas que moram na Escola (teoria revolucionária, lutas do povo) têm a aula em /escola/aulas: leva para lá.
+  if (track && index >= 0 && areaNaEscola(track.area)) redirect(localePath(lang, caminhoDaAula(track, lessonSlug)));
   if (track && index >= 0 && area === "ir" && !areaNaEscola(track.area)) redirect(localePath(lang, `/app/estudar/${track.area}/${track.slug}/${lessonSlug}`));
-  if (!track || index < 0 || track.area !== area || areaNaEscola(track.area)) notFound();
+  if (!track || index < 0 || track.area !== area) notFound();
   const caminho = (slug: string) => `/app/estudar/${area}/${track.slug}/${slug}`;
   const lesson = track.lessons[index];
   // Sem tradução do texto neste idioma: vai para a aula em português, como o site.
