@@ -6,7 +6,7 @@ import { loadLang } from "@/i18n";
 import { fill, localePath } from "@/i18n/config";
 import { getTrack } from "@/lib/content";
 import { lessonId } from "@/lib/ids";
-import { areaNaEscola } from "@/lib/escola/aulas-abertas";
+import { areaNaEscola, caminhoDaTrilha } from "@/lib/escola/aulas-abertas";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -19,9 +19,11 @@ export default async function TrilhaDoApp({ params }: PageProps<"/[lang]/app/est
   const { lang, t } = await loadLang(params);
   const { area, track: slug } = await params;
   const track = getTrack(slug, lang);
+  // A disciplina mora na Escola: a trilha está em /escola/aulas.
+  if (track && areaNaEscola(track.area)) redirect(localePath(lang, caminhoDaTrilha(track)));
   // "ir": atalho da busca, que só sabe a trilha; leva para o endereço com a disciplina certa.
   if (track && area === "ir" && !areaNaEscola(track.area)) redirect(localePath(lang, `/app/estudar/${track.area}/${track.slug}`));
-  if (!track || track.area !== area || areaNaEscola(track.area)) notFound();
+  if (!track || track.area !== area) notFound();
   const s = textosDoAppNovo(lang);
   const minutos = track.lessons.reduce((soma, l) => soma + l.minutes, 0);
   const minutosDe = new Map(track.lessons.map((l) => [l.slug, l.minutes]));
