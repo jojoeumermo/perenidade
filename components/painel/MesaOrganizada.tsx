@@ -263,7 +263,7 @@ export function MesaOrganizada({
           <div className="min-w-0">
             <p className="pn-rotulo-mono">Mesa de</p>
             <p className="pn-cartao-titulo">{dados.nome}</p>
-            <p className="pn-ajuda max-w-xl">{dados.sobre}</p>
+            <p className="pn-ajuda max-w-xl max-sm:hidden">{dados.sobre}</p>
           </div>
           {permitidas.length > 1 && (
             <div className="w-full max-w-[16rem]">
