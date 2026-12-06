@@ -220,14 +220,14 @@ ok("Casa de Cultura de Jacarepaguá: território nº 8, visual casa, links ofici
   assert.doesNotMatch(todo, /Alexandra|Luciliane|Malu|Teca/, "a página não mostra pessoas");
   const pagina = ler("components", "territorios", "PaginaDoColetivo.tsx");
   assert.doesNotMatch(pagina, /casa-placa/, "nada de placa sobreposta à foto");
-  assert.match(pagina, /className="casa-capa"/);
-  assert.match(pagina, /className="casa-selo"/);
+  assert.match(pagina, /className="casa-faixa-foto"/);
+  assert.match(pagina, /className="casa-selo[ "]/);
   assert.match(c.capa.src, /^\/territorios\/casa-de-cultura-jacarepagua\/fachada\.webp$/);
   assert.ok(fs.existsSync(path.join(raiz, "public", c.capa.src)), "foto da fachada");
   assert.ok(c.capa.alt.length > 30, "alt da foto");
   assert.match(pagina, /rel="noopener noreferrer" target="_blank"/);
   const css = ler("styles", "territorios-coletivos.css");
-  for (const cl of [".casa-capa", ".casa-fachada-moldura", ".casa-selo-cartao", ".casa-azulejos"]) assert.match(css, new RegExp(cl.replace(".", "\\.") + " \\{"), cl);
+  for (const cl of [".casa-faixa-foto", ".casa-selo-cartao", ".casa-azulejos"]) assert.match(css, new RegExp(cl.replace(".", "\\.") + " \\{"), cl);
   const ids = ler("lib", "territorios-identidades.ts");
   assert.match(ids, /\bcasa: \{ fundo: "#f4ead6"/);
 });

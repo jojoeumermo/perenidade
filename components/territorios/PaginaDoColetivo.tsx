@@ -305,61 +305,40 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
       )}
 
       {visual === "casa" && (
-        /* Casa de Cultura de Jacarepaguá: uma só composição, sem nada por cima de nada. À esquerda a capa, no molde do
-           cartão da exposição O Sertão Carioca (vermelho, hachura, serifada, campos pequenos em caixa alta); à direita a
-           foto limpa da fachada e, embaixo dela, a logo da Casa no cartão quadrado e os botões. No pé, a faixa de azulejo
-           da fachada, que anda devagar como a Rota a Pé. */
+        /* Casa de Cultura de Jacarepaguá: a abertura segue a estrutura das outras páginas de território (escura, o nome
+           em destaque à esquerda com a descrição e os botões, e UM visual grande à direita: a logo da Casa no cartão
+           quadrado, com o crédito embaixo). A identidade é da Casa: a parede de casarão em marrom-café com a luz do fim de
+           tarde, o ocre e a telha da logo e a faixa de azulejo no pé. A foto da fachada vem logo abaixo do letreiro. */
         <section className="col-abertura casa-abertura relative overflow-hidden">
           <span aria-hidden className="casa-sol" />
-          <div className="casa-palco relative mx-auto max-w-[78rem] px-4 pt-10 pb-14 sm:px-8 md:pt-14 md:pb-16">
-            <div className="casa-capa">
-              <p className="casa-capa-topo">
-                <span>{numero}</span>
-                <span>Taquara · RJ</span>
-              </p>
-              <div>
-                <h1 className="casa-nome">{territorio.nome}</h1>
-                <p className="casa-capa-fio" aria-hidden />
-                {territorio.slogan && <p className="casa-capa-slogan">{territorio.slogan}</p>}
-                {territorio.endereco && (
-                  <address className="casa-capa-endereco">
-                    {territorio.endereco.rua}
-                    <br />
-                    {territorio.endereco.bairro} · {territorio.endereco.cidade}
-                  </address>
-                )}
-              </div>
-              <p className="casa-capa-pe">
-                <span>Pelo coletivo</span>
-                <span>@{territorio.instagram}</span>
-              </p>
-            </div>
-            <figure className="casa-fachada">
-              <div className="casa-fachada-moldura">
-                {territorio.capa && <Image src={territorio.capa.src} alt={territorio.capa.alt} width={739} height={415} priority sizes="(min-width: 768px) 44rem, 92vw" className="block h-auto w-full" />}
-              </div>
-              <figcaption className="col-legenda mt-3">A fachada da Casa, na Taquara · {territorio.endereco?.cidade}</figcaption>
-            </figure>
-            <div className="casa-rodape">
-              {territorio.logo && (
-                <figure className="casa-selo">
-                  <div className="casa-selo-cartao">
-                    <Image src={territorio.logo.src} alt={territorio.logo.alt} width={512} height={512} priority sizes="11rem" className="block h-auto w-full" />
-                  </div>
-                  <figcaption className="col-legenda mt-3">
-                    {territorio.logo.credito} · @{territorio.instagram}
-                  </figcaption>
-                </figure>
+          <div className="relative mx-auto grid max-w-[78rem] items-center gap-12 px-4 pt-12 pb-16 sm:px-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:pt-16 md:pb-20">
+            <div className="min-w-0">
+              <p className="col-selo">{numero}</p>
+              <h1 className="casa-nome mt-5">{territorio.nome}</h1>
+              <p aria-hidden className="casa-fio" />
+              {territorio.slogan && <p className="casa-slogan">{territorio.slogan}</p>}
+              <p className="casa-texto mt-5">{territorio.linha}</p>
+              {territorio.endereco && (
+                <address className="casa-endereco mt-5">
+                  {territorio.endereco.rua} · {territorio.endereco.bairro} · {territorio.endereco.cidade}
+                </address>
               )}
-              <div className="min-w-0">
-                {territorio.lema && <p className="col-meta">{territorio.lema}</p>}
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {seguir}
-                  {doSite}
-                </div>
-                {aviso}
+              <div className="mt-7 flex flex-wrap gap-3">
+                {seguir}
+                {doSite}
               </div>
+              {aviso}
             </div>
+            {territorio.logo && (
+              <figure className="casa-selo mx-auto w-full max-w-[27rem]">
+                <div className="casa-selo-cartao">
+                  <Image src={territorio.logo.src} alt={territorio.logo.alt} width={512} height={512} priority sizes="(min-width: 768px) 27rem, 86vw" className="block h-auto w-full" />
+                </div>
+                <figcaption className="col-legenda mt-4">
+                  {territorio.logo.credito} · @{territorio.instagram}
+                </figcaption>
+              </figure>
+            )}
           </div>
           <span aria-hidden className="casa-azulejos" />
         </section>
@@ -367,6 +346,16 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
 
       {/* A faixa dos temas: anda sempre (só para no botão, para quem pede menos movimento e no modo leve). */}
       <Letreiro temas={territorio.temas} rotulo={s.letreiroRotulo} pausar={s.letreiroPausar} retomar={s.letreiroRetomar} estilo={`col-letreiro ${LETREIRO[visual].estilo}`} separador={LETREIRO[visual].separador} />
+
+      {/* Casa de Cultura: a foto real da fachada, limpa, em faixa logo abaixo do letreiro. */}
+      {visual === "casa" && territorio.capa && (
+        <figure className="casa-faixa-foto">
+          <div>
+            <Image src={territorio.capa.src} alt={territorio.capa.alt} width={739} height={415} sizes="(min-width: 768px) 46rem, 92vw" className="block h-auto w-full" />
+          </div>
+          <figcaption className="col-legenda">A fachada da Casa, na Taquara, Rio de Janeiro.</figcaption>
+        </figure>
+      )}
 
       {/* Oriki Futuro: a arte conceitual do território (a capa), aprovada pelo coletivo, em cartaz de palco logo
           abaixo do letreiro. */}
