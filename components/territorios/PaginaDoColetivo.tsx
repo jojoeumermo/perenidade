@@ -305,9 +305,8 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
       )}
 
       {visual === "casa" && (
-        /* Casa de Cultura de Jacarepaguá: o casarão de memória. A abertura é a fachada: o frontão de telha, a placa de
-           museu com o nome e o endereço, as janelas e a porta, e a faixa de azulejo no pé da parede. Só CSS (sem logo
-           oficial por enquanto); o desenho é todo decorativo e o texto da placa é o que o leitor de tela lê. */
+        /* Casa de Cultura de Jacarepaguá: o casarão de memória. A abertura é a foto real da fachada, em moldura
+           de museu com faixa de azulejo, e a placa com o nome e o endereço embaixo (sem logo oficial por enquanto). */
         <section className="col-abertura relative overflow-hidden">
           <div className="relative mx-auto grid max-w-[78rem] items-center gap-12 px-4 pt-10 pb-16 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:pt-16 md:pb-20">
             <div className="min-w-0">
@@ -325,29 +324,23 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
               </div>
               {aviso}
             </div>
-            <div className="relative mx-auto w-full max-w-[30rem]">
-              <div className="casa-fachada">
-                <span aria-hidden className="casa-telhado" />
-                <div className="casa-parede">
-                  {territorio.endereco && (
-                    <div className="casa-placa">
-                      <p className="casa-placa-nome">{territorio.nome}</p>
-                      <p className="casa-placa-fio" aria-hidden />
-                      <address className="casa-placa-endereco">
-                        {territorio.endereco.rua}
-                        <br />
-                        {territorio.endereco.bairro} · {territorio.endereco.cidade}
-                      </address>
-                    </div>
-                  )}
-                  <div aria-hidden className="casa-aberturas">
-                    <i className="casa-janela" />
-                    <i className="casa-porta" />
-                    <i className="casa-janela" />
-                  </div>
-                  <span aria-hidden className="casa-azulejos" />
+            <div className="relative mx-auto w-full max-w-[34rem]">
+              {/* A foto de verdade da fachada, em moldura de museu, com a placa de nome e endereço embaixo. */}
+              <figure className="casa-foto">
+                {territorio.capa && <Image src={territorio.capa.src} alt={territorio.capa.alt} width={739} height={415} priority sizes="(min-width: 768px) 34rem, 92vw" className="block h-auto w-full" />}
+                <span aria-hidden className="casa-azulejos" />
+              </figure>
+              {territorio.endereco && (
+                <div className="casa-placa">
+                  <p className="casa-placa-nome">{territorio.nome}</p>
+                  <p className="casa-placa-fio" aria-hidden />
+                  <address className="casa-placa-endereco">
+                    {territorio.endereco.rua}
+                    <br />
+                    {territorio.endereco.bairro} · {territorio.endereco.cidade}
+                  </address>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </section>
@@ -370,25 +363,6 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
         <figure className="fenix-arte">
           <Image src={territorio.capa.src} alt={territorio.capa.alt} width={960} height={1280} priority sizes="(min-width: 768px) 26rem, 86vw" className="h-auto w-full" />
         </figure>
-      )}
-
-      {/* As áreas de um lugar (Casa de Cultura): linha do tempo vertical, uma sala por parada. */}
-      {visual === "casa" && territorio.areas && territorio.areas.itens.length > 0 && (
-        <section aria-labelledby="areas-titulo" className="col-sec col-papel">
-          <div className="col-miolo">
-            {titulo(territorio.areas.titulo, "areas-titulo")}
-            <ol className="casa-linha mt-10">
-              {territorio.areas.itens.map((area, i) => (
-                <li key={area.titulo} className="casa-parada">
-                  <span aria-hidden className="casa-no" style={{ backgroundColor: acento(i) }} />
-                  <p className="col-meta" style={{ color: id.rotulo }}>{area.quando}</p>
-                  <h3 className="col-h3 mt-1" style={{ color: acento(i) }}>{area.titulo}</h3>
-                  <p className="col-texto mt-2">{area.texto}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
       )}
 
       {/* Quem são: o texto do coletivo (bio, história e manifesto), sem nada inventado. */}

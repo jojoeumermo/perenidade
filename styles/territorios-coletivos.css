@@ -1193,29 +1193,21 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-/* A fachada: o frontão de telha (um triângulo), a parede, a placa, as aberturas e a faixa de azulejo. */
-.casa-fachada {
-  position: relative;
-  filter: drop-shadow(8px 8px 0 rgb(59 34 22 / 0.28));
-}
-.casa-telhado {
-  display: block;
-  height: 5.5rem;
-  margin-inline: -1.2rem;
-  background: repeating-linear-gradient(0deg, #9a3b1b 0 0.55rem, #7f2f14 0.55rem 0.7rem);
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
-}
-.casa-parede {
-  position: relative;
+/* A foto da fachada em moldura de museu: fio marrom, sombra suave e a faixa de azulejo no pé. */
+.casa-foto {
+  margin: 0;
   border: 3px solid var(--col-tinta);
   background: #fbf3e3;
-  padding: 1.6rem 1.4rem 0;
+  box-shadow: 8px 8px 0 rgb(59 34 22 / 0.28);
 }
 .casa-placa {
+  position: relative;
+  margin: -1.2rem 1.2rem 0;
   border: 3px double var(--col-tinta);
   background: var(--col-papel);
   padding: 1.1rem 1rem 1rem;
   text-align: center;
+  box-shadow: 5px 5px 0 rgb(59 34 22 / 0.2);
 }
 .casa-placa-nome {
   font-family: var(--col-letra);
@@ -1242,39 +1234,10 @@
   text-transform: uppercase;
   color: var(--col-tinta);
 }
-.casa-aberturas {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.6rem;
-}
-.casa-janela {
-  display: block;
-  flex: 1;
-  height: 5.2rem;
-  border: 3px solid var(--col-tinta);
-  background:
-    linear-gradient(var(--col-tinta), var(--col-tinta)) center / 3px 100% no-repeat,
-    linear-gradient(var(--col-tinta), var(--col-tinta)) center / 100% 3px no-repeat,
-    #1d5c5e;
-}
-.casa-porta {
-  display: block;
-  flex: 1.15;
-  height: 7.4rem;
-  border: 3px solid var(--col-tinta);
-  border-bottom: 0;
-  border-radius: 3.4rem 3.4rem 0 0;
-  background:
-    linear-gradient(90deg, transparent 49%, #251409 49% 51%, transparent 51%),
-    #5a3320;
-}
 /* A faixa de azulejo no pé da parede: ladrilho creme com a flor verde-azulada de quatro pétalas. */
 .casa-azulejos {
   display: block;
   height: 2.6rem;
-  margin-inline: -1.4rem;
   border-top: 3px solid var(--col-tinta);
   background:
     radial-gradient(circle at 50% 50%, #1d5c5e 0 18%, transparent 19%),
@@ -1284,31 +1247,6 @@
     radial-gradient(circle at 100% 100%, #1d5c5e 0 22%, transparent 23%) 0 0 / 2.6rem 2.6rem,
     #f4ead6;
   background-size: 2.6rem 2.6rem;
-}
-/* A linha do tempo das áreas: fio vertical terracota e um nó (azulejo) por parada. */
-.casa-linha {
-  position: relative;
-  max-width: 44rem;
-  margin: 2.5rem 0 0;
-  padding: 0 0 0 2.2rem;
-  list-style: none;
-  border-left: 4px solid var(--col-destaque);
-}
-.casa-parada {
-  position: relative;
-  padding-bottom: 2.4rem;
-}
-.casa-parada:last-child {
-  padding-bottom: 0;
-}
-.casa-no {
-  position: absolute;
-  top: 0.15rem;
-  left: -3.05rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 3px solid var(--col-tinta);
-  transform: rotate(45deg);
 }
 [data-identidade="casa"] .col-citacao,
 [data-identidade="casa"] .col-trilha-cartao {

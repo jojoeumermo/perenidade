@@ -1028,32 +1028,41 @@
         "titulo": "Memória viva",
         "texto": "A memória não é tratada como passado distante, mas como ferramenta viva de formação cidadã, fortalecimento identitário e desenvolvimento cultural local."
       },
-      "areas": {
+      "destaque": {
+        "chapeu": "Exposição permanente · Centro de Memória",
+        "titulo": "O Sertão Carioca – a outra margem do Rio",
+        "texto": "A exposição reúne uma coletânea que resgata retalhos da grande e esquecida história da Baixada de Jacarepaguá. O Centro de Memória funciona como equipamento cultural comunitário de ação contínua: educação patrimonial, mediação do território e produção de conhecimento acessível."
+      },
+      "marcos": {
         "titulo": "As áreas da Casa",
         "itens": [
           {
-            "quando": "Sala 1",
+            "quando": "Área 1",
             "titulo": "Centro de Memória",
             "texto": "Núcleo da Casa e equipamento cultural comunitário de ação contínua. A exposição O Sertão Carioca – a outra margem do Rio reúne retalhos da grande e esquecida história da Baixada de Jacarepaguá."
           },
           {
-            "quando": "Sala 2",
+            "quando": "Área 2",
             "titulo": "Casa do Artesão",
             "texto": "Espaço expositivo de artesanato de artistas locais e de outras partes do Brasil e do mundo, dedicado aos saberes manuais e à economia criativa como renda e inclusão produtiva."
           },
           {
-            "quando": "Sala 3",
+            "quando": "Área 3",
             "titulo": "Caminhada Cultural · Rota a Pé",
             "texto": "Atividade gratuita e permanente, sempre no segundo sábado de cada mês, com destino à histórica Fazenda da Taquara: educação patrimonial a pé, pelos caminhos da memória."
           },
           {
-            "quando": "Sala 4",
+            "quando": "Área 4",
             "titulo": "Encantos do Sertão Carioca",
             "texto": "Roteiros guiados e passeios autoguiados por uma Jacarepaguá diversa, com patrimônio histórico, natureza e cultura da região."
           }
         ]
       },
-      "credito": "Textos: site oficial da Casa de Cultura de Jacarepaguá (casadeculturajpa.com.br), resumidos e adaptados pelo Instituto Lúcia. Sem a logo oficial por enquanto: o desenho da página é do Instituto, inspirado em casarão de memória, e não é arte da Casa. A página não mostra pessoas."
+      "credito": "Textos: site oficial da Casa de Cultura de Jacarepaguá (casadeculturajpa.com.br), resumidos e adaptados pelo Instituto Lúcia. Foto da fachada: enviada pelo Jonathan, de fonte pública; autor e autorização de uso a confirmar com a Casa. Sem a logo oficial por enquanto. A página não mostra pessoas.",
+      "capa": {
+        "src": "/territorios/casa-de-cultura-jacarepagua/fachada.webp",
+        "alt": "Fachada da Casa de Cultura de Jacarepaguá: casarão baixo de telhado vermelho, com o letreiro \"Casa de Cultura de JPA\" pintado em branco sobre preto, grade de ferro na frente e grafites na parede"
+      }
     }
   ]
 }

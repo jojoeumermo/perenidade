@@ -48,8 +48,6 @@ export interface Territorio {
   site?: { url: string; rotulo: string };
   /** O endereço de um coletivo que é um lugar (a placa da fachada, na identidade "casa"). */
   endereco?: { rua: string; bairro: string; cidade: string };
-  /** As áreas de um lugar, em linha do tempo (identidade "casa"). */
-  areas?: { titulo: string; itens: { quando: string; titulo: string; texto: string }[] };
   /** A logo do coletivo (a foto de perfil do Instagram, cedida pela parceria), com o crédito que aparece embaixo dela. */
   logo?: Foto & { credito: string; grande?: string };
   slogan?: string;
