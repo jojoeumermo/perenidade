@@ -958,6 +958,111 @@
           }
         ]
       }
+    },
+    {
+      "slug": "casa-de-cultura-jacarepagua",
+      "numero": 8,
+      "nome": "Casa de Cultura de Jacarepaguá",
+      "linha": "Instituição cultural comunitária da Baixada de Jacarepaguá: memória, educação patrimonial e território.",
+      "sobre": "A Casa de Cultura de Jacarepaguá é uma instituição cultural comunitária dedicada à preservação da memória, à educação patrimonial e à ativação do território como espaço de conhecimento, pertencimento e construção coletiva de futuro. Abriga o Centro de Memória da Baixada de Jacarepaguá e mantém ações permanentes que ligam memória, educação, cultura e participação da comunidade.",
+      "quem": "A Casa funciona na Rua Alberto Soares Sampaio, 72, na Taquara, no Rio de Janeiro. Para o Instituto Lúcia, é o primeiro território que é um lugar: uma casa de verdade, aberta à visita.",
+      "instagram": "casadeculturajpa",
+      "pessoas": [],
+      "site": {
+        "url": "https://casadeculturajpa.com.br/",
+        "rotulo": "Visitar o site da Casa"
+      },
+      "endereco": {
+        "rua": "Rua Alberto Soares Sampaio, 72",
+        "bairro": "Taquara",
+        "cidade": "Rio de Janeiro, RJ"
+      },
+      "temas": [
+        "Memória da Baixada de Jacarepaguá",
+        "Educação patrimonial",
+        "Centro de Memória",
+        "O Sertão Carioca",
+        "Casa do Artesão",
+        "Rota a Pé",
+        "Economia criativa",
+        "Cultura como cuidado com o território"
+      ],
+      "edicoes": [
+        {
+          "titulo": "O Sertão Carioca – a outra margem do Rio",
+          "tipo": "Exposição · Centro de Memória",
+          "ano": "2026",
+          "cor": "vermelho"
+        },
+        {
+          "titulo": "Casa do Artesão",
+          "tipo": "Exposição de artesanato local",
+          "ano": "2026",
+          "cor": "papel"
+        },
+        {
+          "titulo": "Caminhada Cultural · Rota a Pé",
+          "tipo": "Todo segundo sábado do mês",
+          "ano": "2026",
+          "cor": "preto"
+        }
+      ],
+      "editoria": "Cultura de Quebrada",
+      "pautas": [],
+      "trilhas": [
+        "guardar-a-memoria",
+        "croche-para-vender",
+        "cultura-negra-e-cultura-brasileira"
+      ],
+      "visual": "casa",
+      "slogan": "Memória, educação e pertencimento.",
+      "lema": "Centro de Memória · Casa do Artesão · Rota a Pé",
+      "historia": {
+        "titulo": "De um movimento de amor ao território a uma casa",
+        "paragrafos": [
+          "Em 2016 nasceu o JPA, Eu Te Amo, uma declaração pública de afeto e responsabilidade com a Baixada de Jacarepaguá. A iniciativa fez intervenções culturais em praças e espaços públicos degradados, com oficinas, cortejos, ações educativas com crianças, jovens e idosos e feiras de economia criativa.",
+          "A experiência mostrou que o território precisava de permanência: um lugar físico, simbólico e institucional para dar continuidade, memória e formação ao que começou nas ruas e nas praças. Em 2017 surgiu a Casa de Cultura de Jacarepaguá, não como ruptura, mas como desdobramento do movimento."
+        ]
+      },
+      "citacao": {
+        "titulo": "Memória viva",
+        "texto": "A memória não é tratada como passado distante, mas como ferramenta viva de formação cidadã, fortalecimento identitário e desenvolvimento cultural local."
+      },
+      "destaque": {
+        "chapeu": "Exposição permanente · Centro de Memória",
+        "titulo": "O Sertão Carioca – a outra margem do Rio",
+        "texto": "A exposição reúne uma coletânea que resgata retalhos da grande e esquecida história da Baixada de Jacarepaguá. O Centro de Memória funciona como equipamento cultural comunitário de ação contínua: educação patrimonial, mediação do território e produção de conhecimento acessível."
+      },
+      "marcos": {
+        "titulo": "As áreas da Casa",
+        "itens": [
+          {
+            "quando": "Área 1",
+            "titulo": "Centro de Memória",
+            "texto": "Núcleo da Casa e equipamento cultural comunitário de ação contínua. A exposição O Sertão Carioca – a outra margem do Rio reúne retalhos da grande e esquecida história da Baixada de Jacarepaguá."
+          },
+          {
+            "quando": "Área 2",
+            "titulo": "Casa do Artesão",
+            "texto": "Espaço expositivo de artesanato de artistas locais e de outras partes do Brasil e do mundo, dedicado aos saberes manuais e à economia criativa como renda e inclusão produtiva."
+          },
+          {
+            "quando": "Área 3",
+            "titulo": "Caminhada Cultural · Rota a Pé",
+            "texto": "Atividade gratuita e permanente, sempre no segundo sábado de cada mês, com destino à histórica Fazenda da Taquara: educação patrimonial a pé, pelos caminhos da memória."
+          },
+          {
+            "quando": "Área 4",
+            "titulo": "Encantos do Sertão Carioca",
+            "texto": "Roteiros guiados e passeios autoguiados por uma Jacarepaguá diversa, com patrimônio histórico, natureza e cultura da região."
+          }
+        ]
+      },
+      "credito": "Textos: site oficial da Casa de Cultura de Jacarepaguá (casadeculturajpa.com.br), resumidos e adaptados pelo Instituto Lúcia. Foto da fachada: enviada pelo Jonathan, de fonte pública; autor e autorização de uso a confirmar com a Casa. Sem a logo oficial por enquanto. A página não mostra pessoas.",
+      "capa": {
+        "src": "/territorios/casa-de-cultura-jacarepagua/fachada.webp",
+        "alt": "Fachada da Casa de Cultura de Jacarepaguá: casarão baixo de telhado vermelho, com o letreiro \"Casa de Cultura de JPA\" pintado em branco sobre preto, grade de ferro na frente e grafites na parede"
+      }
     }
   ]
 }

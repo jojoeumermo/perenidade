@@ -65,6 +65,14 @@ Páginas novas em `/territorios/noizocupa` e `/territorios/coletivo-kamikaze`, m
 - Pendente: vídeo de anúncio da parceria (quando houver, nos moldes dos outros territórios, com legenda .vtt) e a confirmação do coletivo de que quem aparece nas fotos autorizou a imagem (Código Civil, art. 20).
 - A autorização de uso dos textos, da logo e das imagens foi informada pelo Jonathan em nome do coletivo; guardar o registro por escrito, como com os outros coletivos.
 
+## Casa de Cultura de Jacarepaguá: oitavo território (dez/2026)
+
+- Casa de Cultura de Jacarepaguá (`/territorios/casa-de-cultura-jacarepagua`), instituição cultural comunitária da Taquara (Rio): Centro de Memória da Baixada de Jacarepaguá (exposição O Sertão Carioca – a outra margem do Rio), Casa do Artesão e Caminhada Cultural Rota a Pé (segundo sábado do mês, até a Fazenda da Taquara). Instagram @casadeculturajpa; site https://casadeculturajpa.com.br/ (campo novo `site`, aparece como botão na abertura e na lista de links).
+- Textos resumidos do site oficial da Casa (páginas Home, Quem somos, Centro de Memória, Casa do Artesão e Rota a Pé); nada além do que está lá. **A página não mostra pessoas** (`pessoas: []`, sem nomes no texto). **Conferir o texto com a Casa antes de divulgar.**
+- Identidade própria (`visual: "casa"`, tema "casarão de memória", a única clara entre os territórios com identidade): creme de parede caiada, terracota de telha, marrom-café e verde-azulado de azulejo; a letra é a romana de placa de museu (Cinzel). A abertura é a **foto real da fachada** (campo `capa`, `public/territorios/casa-de-cultura-jacarepagua/fachada.webp`, enviada pelo Jonathan; **autor e autorização de uso a confirmar com a Casa**) em moldura de museu com faixa de azulejo, e a placa com o nome e o endereço (campo `endereco`) embaixo. A estrutura é a mesma dos outros coletivos (abertura, letreiro, quem são, destaque, agenda e links com a linha do tempo `marcos` das áreas, parceria, crédito); só o desenho muda. Contraste AA conferido pelo teste.
+- **Sem logo oficial por enquanto**: o campo `logo` fica de fora e o teste de logos ignora a identidade `casa`. Quando a Casa ceder a logo, acrescentar `logo` (WebP até 100 KB, 1080 px, e 1920 px até 300 KB) e tirar a exceção `comLogo` em `scripts/testar-territorios.mjs`. 
+- Autorização de uso do texto e da marca: ainda por registrar por escrito com a Casa (parceria em conversa, `termo de parceria` pendente).
+
 ## Lei (conferida em planalto.gov.br)
 
 - Lei 9.610/1998, art. 29, caput: a utilização da obra depende de autorização prévia e expressa do autor. A liberação dos coletivos para vídeos e imagens foi informada pelo Jonathan; guardar o registro por escrito. O crédito aparece na página e o vídeo do Instagram não é baixado nem copiado.

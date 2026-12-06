@@ -8,7 +8,7 @@ import { originalLang, Untranslated } from "@/components/Untranslated";
 import type { Dict } from "@/i18n/types";
 import { localePath, type Locale } from "@/i18n/config";
 import { getTracks } from "@/lib/content";
-import { letraDesordem, letraFenix, letraKamikaze, letraNoisme, letraNoiz, letraOriki } from "@/lib/fontes-coletivos";
+import { letraCasa, letraDesordem, letraFenix, letraKamikaze, letraNoisme, letraNoiz, letraOriki } from "@/lib/fontes-coletivos";
 import { site } from "@/lib/site";
 import { codigoDePostValido, enderecoDoVideo, temVideoLocal } from "@/lib/territorios-video";
 import { ehVisual, IDENTIDADES, type Visual } from "@/lib/territorios-identidades";
@@ -20,7 +20,7 @@ const doPost = (codigo?: string) => (codigo && codigoDePostValido(codigo) ? `htt
 const doReel = (codigo: string) => (codigoDePostValido(codigo) ? `https://www.instagram.com/reel/${codigo}/` : null);
 
 /** A letra de título de cada coletivo (lib/fontes-coletivos.ts): só a do coletivo da página entra no desenho. */
-const LETRA: Record<Visual, string> = { noizocupa: letraNoiz.variable, kamikaze: letraKamikaze.variable, desordem: letraDesordem.variable, noisme: letraNoisme.variable, oriki: letraOriki.variable, fenix: letraFenix.variable };
+const LETRA: Record<Visual, string> = { noizocupa: letraNoiz.variable, kamikaze: letraKamikaze.variable, desordem: letraDesordem.variable, noisme: letraNoisme.variable, oriki: letraOriki.variable, fenix: letraFenix.variable, casa: letraCasa.variable };
 
 /** A faixa de temas de cada um (as classes são literais para o Tailwind enxergar). */
 const LETREIRO: Record<Visual, { estilo: string; separador: string }> = {
@@ -30,6 +30,7 @@ const LETREIRO: Record<Visual, { estilo: string; separador: string }> = {
   noisme: { estilo: "border-y border-[#0a0a0a] bg-[#0a0a0a] text-white uppercase tracking-[0.12em]", separador: "text-white" },
   oriki: { estilo: "border-y-[3px] border-[#16110a] bg-[#bb9416] text-[#16110a] uppercase", separador: "text-[#f5ead0]" },
   fenix: { estilo: "border-y-[3px] border-[#f5ece1] bg-[#ff5348] text-[#131011] uppercase", separador: "text-[#f5ece1]" },
+  casa: { estilo: "border-y-[3px] border-[#3b2216] bg-[#1d5c5e] text-[#fbf3e3] uppercase tracking-[0.1em]", separador: "text-[#e9c9a0]" },
 };
 
 /** As letras do nome do Desordem, cada uma girada (só no desenho: o leitor de tela lê o nome inteiro). */
@@ -57,7 +58,7 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
   const numero = s.partner.replace("{n}", String(territorio.numero).padStart(2, "0"));
   // No Kamikaze e na Oriki a cor de cada bloco gira pela paleta (no Kamikaze, a dos cartazes; na Oriki, o dourado, o
   // creme e o amarelo vivo do vídeo de anúncio); nos outros é fixa.
-  const acento = (i: number) => (visual === "kamikaze" || visual === "oriki" || visual === "fenix" ? id.acentos[i % id.acentos.length] : id.destaque);
+  const acento = (i: number) => (visual === "kamikaze" || visual === "oriki" || visual === "fenix" || visual === "casa" ? id.acentos[i % id.acentos.length] : id.destaque);
   const cores = { "--col-fundo": id.fundo, "--col-papel": id.papel, "--col-tinta": id.tinta, "--col-destaque": id.destaque, "--col-rotulo": id.rotulo, "--col-botao-texto": id.botaoTexto } as CSSProperties;
 
   const linkDoPost = (codigo?: string, sobre?: string, cor?: string) => {
@@ -74,6 +75,12 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
       {s.follow} @{territorio.instagram}
     </a>
   );
+  /** O site oficial do coletivo, quando ele tem um. */
+  const doSite = territorio.site ? (
+    <a href={territorio.site.url} rel="noopener noreferrer" target="_blank" className="col-botao col-botao-vazado">
+      {territorio.site.rotulo}
+    </a>
+  ) : null;
   // O aviso de idioma na cor da página.
   const aviso = (
     <div className="[&_*]:text-inherit!">
@@ -297,6 +304,48 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
         </section>
       )}
 
+      {visual === "casa" && (
+        /* Casa de Cultura de Jacarepaguá: o casarão de memória. A abertura é a foto real da fachada, em moldura
+           de museu com faixa de azulejo, e a placa com o nome e o endereço embaixo (sem logo oficial por enquanto). */
+        <section className="col-abertura relative overflow-hidden">
+          <div className="relative mx-auto grid max-w-[78rem] items-center gap-12 px-4 pt-10 pb-16 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:pt-16 md:pb-20">
+            <div className="min-w-0">
+              <p className="col-selo">{numero}</p>
+              <h1 className="casa-nome mt-6">{territorio.nome}</h1>
+              {territorio.slogan && (
+                <p className="casa-faixa mt-7">
+                  <span>{territorio.slogan}</span>
+                </p>
+              )}
+              {territorio.lema && <p className="col-meta mt-6">{territorio.lema}</p>}
+              <div className="mt-8 flex flex-wrap gap-3">
+                {seguir}
+                {doSite}
+              </div>
+              {aviso}
+            </div>
+            <div className="relative mx-auto w-full max-w-[34rem]">
+              {/* A foto de verdade da fachada, em moldura de museu, com a placa de nome e endereço embaixo. */}
+              <figure className="casa-foto">
+                {territorio.capa && <Image src={territorio.capa.src} alt={territorio.capa.alt} width={739} height={415} priority sizes="(min-width: 768px) 34rem, 92vw" className="block h-auto w-full" />}
+                <span aria-hidden className="casa-azulejos" />
+              </figure>
+              {territorio.endereco && (
+                <div className="casa-placa">
+                  <p className="casa-placa-nome">{territorio.nome}</p>
+                  <p className="casa-placa-fio" aria-hidden />
+                  <address className="casa-placa-endereco">
+                    {territorio.endereco.rua}
+                    <br />
+                    {territorio.endereco.bairro} · {territorio.endereco.cidade}
+                  </address>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* A faixa dos temas: anda sempre (só para no botão, para quem pede menos movimento e no modo leve). */}
       <Letreiro temas={territorio.temas} rotulo={s.letreiroRotulo} pausar={s.letreiroPausar} retomar={s.letreiroRetomar} estilo={`col-letreiro ${LETREIRO[visual].estilo}`} separador={LETREIRO[visual].separador} />
 
@@ -346,7 +395,7 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
             )}
             <ul className="flex flex-wrap content-start gap-2" aria-label={s.letreiroRotulo}>
               {territorio.temas.map((tema, i) => (
-                <li key={tema} className="col-tema" style={visual === "kamikaze" || visual === "oriki" || visual === "fenix" ? { borderColor: acento(i) } : undefined}>
+                <li key={tema} className="col-tema" style={visual === "kamikaze" || visual === "oriki" || visual === "fenix" || visual === "casa" ? { borderColor: acento(i) } : undefined}>
                   {tema}
                 </li>
               ))}
@@ -566,6 +615,7 @@ export default function PaginaDoColetivo({ territorio, lang, t }: { territorio: 
 
           <ul className="mt-12 flex flex-wrap gap-3" aria-label={s.agendaLinks}>
             <li>{seguir}</li>
+            {doSite && <li>{doSite}</li>}
             {territorio.pessoas.map((pessoa) => (
               <li key={pessoa.instagram}>
                 <a href={`https://www.instagram.com/${pessoa.instagram}/`} rel="noopener noreferrer" target="_blank" className="col-botao col-botao-vazado">
