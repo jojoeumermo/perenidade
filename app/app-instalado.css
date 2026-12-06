@@ -873,9 +873,9 @@
 .app-aula-oficiais {
   margin: 1rem 0;
   padding: 1rem;
-  border: 2px solid #1f1a14;
+  border: 2px solid var(--ink, #1f1a14);
   border-radius: 1rem;
-  background: #f1ebde;
+  background: var(--parchment-deep, #f1ebde);
   font: 400 0.95rem/1.45 var(--font-sans, system-ui, sans-serif);
 }
 .app-aula-antes ul,
@@ -899,9 +899,9 @@
   display: inline-block;
   min-height: 2.75rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid #1f1a14;
+  border: 1px solid var(--ink, #1f1a14);
   border-radius: 0.7rem;
-  background: #fffdf7;
+  background: var(--folha, #fffdf7);
   color: inherit;
   text-decoration: none;
 }
@@ -921,7 +921,7 @@
   min-height: 2.75rem;
   margin-top: 0.75rem;
   padding: 0.6rem 1rem;
-  border: 2px solid #1f1a14;
+  border: 2px solid var(--ink, #1f1a14);
   border-radius: 0.8rem;
   background: transparent;
   font: 700 0.95rem/1.2 inherit;
@@ -932,9 +932,9 @@
 /* Porta do curso ENEM no app. */
 .app-enem-contagem {
   padding: 1rem;
-  border: 2px solid #1f1a14;
+  border: 2px solid var(--ink, #1f1a14);
   border-radius: 1rem;
-  background: #f1ebde;
+  background: var(--parchment-deep, #f1ebde);
 }
 .app-item-em-breve {
   opacity: 0.6;
@@ -987,8 +987,8 @@
   box-sizing: border-box;
   width: calc(100% - 2rem);
   margin: 1rem 1rem 0;
-  border: 1.5px solid #1f1a14;
-  background: #fffdf7;
+  border: 1.5px solid var(--ink, #1f1a14);
+  background: var(--folha, #fffdf7);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -1015,9 +1015,9 @@
 .app-estado {
   margin: 1.25rem 0;
   padding: 1rem 1.1rem;
-  border: 1.5px dashed #1f1a14;
+  border: 1.5px dashed var(--ink, #1f1a14);
   border-radius: 1rem;
-  background: #f1ebde;
+  background: var(--parchment-deep, #f1ebde);
   font: 400 0.95rem/1.45 var(--font-sans, system-ui, sans-serif);
 }
 .app-estado p {
@@ -1047,13 +1047,13 @@
 :root[data-app] .app-podcasts-assinar { margin: 1.25rem 1rem 0; }
 :root[data-app] .app-podcasts-assinar p { margin: 0.3rem 0 0.6rem; font-size: 0.9rem; line-height: 1.4; }
 :root[data-app] .app-podcasts-assinar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-:root[data-app] .app-podcasts-assinar a { display: inline-block; padding: 0.45rem 0.8rem; border: 1.5px solid #1f1a14; border-radius: 999px; background: #fffdf7; color: inherit; text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+:root[data-app] .app-podcasts-assinar a { display: inline-block; padding: 0.45rem 0.8rem; border: 1.5px solid var(--ink, #1f1a14); border-radius: 999px; background: var(--folha, #fffdf7); color: inherit; text-decoration: none; font-weight: 600; font-size: 0.85rem; }
 :root[data-app] .app-podcasts-tela .app-estado { margin: 1.25rem 1rem 0; }
 
 /* Laboratórios dentro do app (aba Jogos e labs → Laboratórios): atalhos por finalidade e cartões de uma coluna. */
 :root[data-app] .app-labs-tela { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
 :root[data-app] .app-labs-atalhos { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.25rem 1rem 0.5rem; }
-:root[data-app] .app-labs-atalhos a { flex: none; padding: 0.4rem 0.8rem; border: 1.5px solid #1f1a14; border-radius: 999px; background: #fffdf7; color: inherit; text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+:root[data-app] .app-labs-atalhos a { flex: none; padding: 0.4rem 0.8rem; border: 1.5px solid var(--ink, #1f1a14); border-radius: 999px; background: var(--folha, #fffdf7); color: inherit; text-decoration: none; font-weight: 600; font-size: 0.85rem; }
 :root[data-app] .app-labs-grupo { margin-top: 1.25rem; scroll-margin-top: 4rem; }
 :root[data-app] .app-labs-grupo h2, :root[data-app] .app-labs-serve { margin-left: 1rem; margin-right: 1rem; }
 :root[data-app] .app-labs-serve { margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.4; }
@@ -1068,26 +1068,26 @@
 :root[data-app] .app-radio-tocador, :root[data-app] .app-radio-emissora { display: block; text-decoration: none; }
 /* Emissora com transmissão: o botão redondo de ouvir (mesmo tocador do site) ao lado do cartão que abre o site dela. */
 :root[data-app] .app-radio-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1rem 1rem 0; }
-:root[data-app] .app-radio-erro { order: 3; flex-basis: 100%; margin: 0; padding: 0.5rem 0.75rem; border-left: 4px solid #c21f16; background: #fffdf7; font-size: 0.9rem; }
+:root[data-app] .app-radio-erro { order: 3; flex-basis: 100%; margin: 0; padding: 0.5rem 0.75rem; border-left: 4px solid #c21f16; background: var(--folha, #fffdf7); font-size: 0.9rem; }
 :root[data-app] .app-radio-linha :is(.app-radio-emissora, .app-podcasts-episodio) { flex: 1; min-width: 0; width: auto; margin: 0; }
-:root[data-app] .app-radio-tocar { flex: none; display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; min-height: 44px; border: 1.5px solid #1f1a14; border-radius: 999px; background: #c21f16; color: #fff; box-shadow: 3px 3px 0 #1f1a14; cursor: pointer; }
+:root[data-app] .app-radio-tocar { flex: none; display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; min-height: 44px; border: 1.5px solid var(--ink, #1f1a14); border-radius: 999px; background: #c21f16; color: #fff; box-shadow: 3px 3px 0 #1f1a14; cursor: pointer; }
 :root[data-app] .app-radio-tocar[aria-pressed="true"] { background: #1f1a14; }
 
 /* Jornal dentro do app (Eu → Jornal): matérias em cartões de uma coluna, a em destaque no topo. */
 :root[data-app] .app-jornal-tela { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
 :root[data-app] .app-jornal-lista { list-style: none; margin: 0; padding: 0; }
 :root[data-app] .app-jornal-materia { display: block; text-decoration: none; }
-:root[data-app] .app-jornal-materia .app-cartao-aux { display: block; margin-top: 0.4rem; font-size: 0.8rem; opacity: 1; color: #3d352c; font-weight: 600; }
+:root[data-app] .app-jornal-materia .app-cartao-aux { display: block; margin-top: 0.4rem; font-size: 0.8rem; opacity: 1; color: var(--texto-meio, #3d352c); font-weight: 600; }
 :root[data-app] .app-jornal-selo { display: inline-block; margin-bottom: 0.35rem; padding: 0.1rem 0.5rem; background: #c21f16; color: #fff; font: 700 0.7rem/1.4 var(--font-sans, system-ui, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Instituto dentro do app (Eu → Instituto): blocos de texto e os valores em sanfona. */
 :root[data-app] .app-instituto-tela { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
 :root[data-app] .app-instituto-valores { list-style: none; margin: 0; padding: 0; }
-:root[data-app] .app-instituto-rotulo { margin: 0; font: 700 0.75rem/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.2em; text-transform: uppercase; color: #8a1c14; }
+:root[data-app] .app-instituto-rotulo { margin: 0; font: 700 0.75rem/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.2em; text-transform: uppercase; color: var(--prelo-texto, #8a1c14); }
 :root[data-app] .app-instituto-texto { margin: 0.4rem 0 0; font-size: 1.05rem; line-height: 1.5; }
 :root[data-app] .app-instituto-valor summary { cursor: pointer; font-weight: 700; list-style: none; }
 :root[data-app] .app-instituto-valor summary::-webkit-details-marker { display: none; }
-:root[data-app] .app-instituto-num { display: inline-block; margin-right: 0.4rem; font: 700 0.75rem/1 var(--font-mono, ui-monospace, monospace); color: #8a1c14; }
+:root[data-app] .app-instituto-num { display: inline-block; margin-right: 0.4rem; font: 700 0.75rem/1 var(--font-mono, ui-monospace, monospace); color: var(--prelo-texto, #8a1c14); }
 :root[data-app] .app-instituto-estatuto { display: block; text-decoration: none; margin-bottom: 1rem; }
 :root[data-app] .app-instituto-valor .app-cartao-texto { display: block; margin-top: 0.5rem; }
 
@@ -1098,8 +1098,8 @@
 :root[data-app] .app-voluntarios-cartao { display: block; }
 :root[data-app] .app-voluntarios-cartao > * + * { margin-top: 0.4rem; }
 :root[data-app] .app-voluntarios-cartao .app-cartao-texto { display: block; line-height: 1.4; }
-:root[data-app] .app-voluntarios-acao { display: block; margin-top: 0.6rem; font-weight: 700; color: #8a1c14; }
-:root[data-app] .app-voluntarios-mais summary { cursor: pointer; font-weight: 700; color: #8a1c14; }
+:root[data-app] .app-voluntarios-acao { display: block; margin-top: 0.6rem; font-weight: 700; color: var(--prelo-texto, #8a1c14); }
+:root[data-app] .app-voluntarios-mais summary { cursor: pointer; font-weight: 700; color: var(--prelo-texto, #8a1c14); }
 :root[data-app] .app-voluntarios-form { margin: 1.5rem 1rem 0; }
 
 /* Mural de Saúde dentro do app (Eu → Saúde): emergência e aviso primeiro, depois a vitrine do site e o "como funciona". */
@@ -1115,15 +1115,15 @@
 /* Dedicatória dentro do app (Eu → Dedicatória): verbete, busto e texto da homenagem. */
 :root[data-app] .app-dedicatoria-tela { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
 :root[data-app] .app-dedicatoria-verbete h2 { margin: 0; font-size: 2.2rem; line-height: 1.1; }
-:root[data-app] .app-dedicatoria-silabas { font: 400 0.85rem/1 var(--font-mono, ui-monospace, monospace); opacity: 1; color: #3d352c; }
-:root[data-app] .app-dedicatoria-classe { margin: 0.6rem 0 0; font-style: italic; color: #3d352c; }
+:root[data-app] .app-dedicatoria-silabas { font: 400 0.85rem/1 var(--font-mono, ui-monospace, monospace); opacity: 1; color: var(--texto-meio, #3d352c); }
+:root[data-app] .app-dedicatoria-classe { margin: 0.6rem 0 0; font-style: italic; color: var(--texto-meio, #3d352c); }
 :root[data-app] .app-dedicatoria-verbete ol { margin: 0.6rem 0 0; padding-left: 1.3rem; line-height: 1.45; list-style: decimal outside; }
 :root[data-app] .app-dedicatoria-verbete li { display: list-item; padding-left: 0.2rem; }
-:root[data-app] .app-dedicatoria-etim { margin: 0.8rem 0 0; font-size: 0.9rem; line-height: 1.4; color: #3d352c; }
+:root[data-app] .app-dedicatoria-etim { margin: 0.8rem 0 0; font-size: 0.9rem; line-height: 1.4; color: var(--texto-meio, #3d352c); }
 :root[data-app] .app-dedicatoria-busto { display: block; width: 70%; max-width: 280px; height: auto; margin: 1.5rem auto 0; }
 :root[data-app] .app-dedicatoria-texto { margin: 1.25rem 1.25rem 0; text-align: center; font-size: 1.2rem; line-height: 1.5; }
 :root[data-app] .app-dedicatoria-texto p { margin: 0 0 1rem; }
-:root[data-app] .app-dedicatoria-fecho { font-size: 1.8rem; font-style: italic; font-weight: 600; color: #8a1c14; }
+:root[data-app] .app-dedicatoria-fecho { font-size: 1.8rem; font-style: italic; font-weight: 600; color: var(--prelo-texto, #8a1c14); }
 :root[data-app] .app-dedicatoria-assina { font: 400 0.75rem/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.15em; text-transform: uppercase; }
 
 /* Mural dos Trabalhadores dentro do app (Eu → Mural): regras em cartão, o mural do site e "como funciona". */
@@ -1140,21 +1140,21 @@
 
 /* Plantão de dúvidas dentro do app (Eu → Plantão): aviso, atalhos de busca e um cartão por canal. */
 :root[data-app] .app-plantao-tela { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
-:root[data-app] .app-plantao-texto { margin: 0.25rem 1rem 0.6rem; line-height: 1.45; color: #3d352c; }
+:root[data-app] .app-plantao-texto { margin: 0.25rem 1rem 0.6rem; line-height: 1.45; color: var(--texto-meio, #3d352c); }
 :root[data-app] .app-plantao-atalhos, :root[data-app] .app-plantao-canais { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
 :root[data-app] .app-plantao-quem { margin: 0.3rem 0 0; font-weight: 600; }
-:root[data-app] .app-plantao-abrir { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.5rem; margin-right: 0.8rem; text-decoration: underline; color: #8a1c14; }
+:root[data-app] .app-plantao-abrir { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.5rem; margin-right: 0.8rem; text-decoration: underline; color: var(--prelo-texto, #8a1c14); }
 
 /* Leitor de matéria do jornal dentro do app (Eu → Jornal → matéria): chapéu, manchete, assinatura, capa e texto. */
 :root[data-app] .app-materia-tela { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
 :root[data-app] .app-materia-cabeca { margin: 0 1rem; }
-:root[data-app] .app-materia-editoria { margin: 0.5rem 0 0; font: 600 0.72rem/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.15em; text-transform: uppercase; color: #8a1c14; }
+:root[data-app] .app-materia-editoria { margin: 0.5rem 0 0; font: 600 0.72rem/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.15em; text-transform: uppercase; color: var(--prelo-texto, #8a1c14); }
 :root[data-app] .app-materia-cabeca h1 { margin: 0.5rem 0 0; font-size: 2.1rem; line-height: 1.08; }
-:root[data-app] .app-materia-linha-fina { margin: 0.8rem 0 0; font-size: 1.2rem; line-height: 1.3; color: #3d352c; }
-:root[data-app] .app-materia-assinatura { margin: 1rem 0 0; padding: 0.6rem 0; border-top: 2px solid #1f1a14; border-bottom: 2px solid #1f1a14; font: 600 0.7rem/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; }
+:root[data-app] .app-materia-linha-fina { margin: 0.8rem 0 0; font-size: 1.2rem; line-height: 1.3; color: var(--texto-meio, #3d352c); }
+:root[data-app] .app-materia-assinatura { margin: 1rem 0 0; padding: 0.6rem 0; border-top: 2px solid var(--ink, #1f1a14); border-bottom: 2px solid var(--ink, #1f1a14); font: 600 0.7rem/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; }
 :root[data-app] .app-materia-capa { margin: 1rem 1rem 0; }
-:root[data-app] .app-materia-capa img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid #1f1a14; }
-:root[data-app] .app-materia-capa figcaption { margin-top: 0.4rem; font: 400 0.68rem/1.3 var(--font-mono, ui-monospace, monospace); text-transform: uppercase; color: #3d352c; }
+:root[data-app] .app-materia-capa img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--ink, #1f1a14); }
+:root[data-app] .app-materia-capa figcaption { margin-top: 0.4rem; font: 400 0.68rem/1.3 var(--font-mono, ui-monospace, monospace); text-transform: uppercase; color: var(--texto-meio, #3d352c); }
 :root[data-app] .app-materia-texto { margin: 1.25rem 1rem 0; min-width: 0; font-size: 1.1rem; line-height: 1.6; overflow-wrap: anywhere; }
 :root[data-app] .app-plantao-aviso + .app-titulo-secao { margin-top: 1.5rem; }
 
