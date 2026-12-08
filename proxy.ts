@@ -2,7 +2,7 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
 import { type EstadoDaInterdicao, fechado, lerEstado, semIdioma, semInterdicao } from "@/lib/interdicao";
-import { enderecoAntigoDaEscola } from "@/lib/escola/aulas-abertas";
+import { enderecoAntigoDaEscola, enderecoDoAppParaAEscola } from "@/lib/escola/aulas-abertas";
 import { caminhoDoSiteParaEscola, ESCOLA_URL, escolaComEndereco, hostDaEscola, rotaNaEscola, siteVistoDaEscola } from "@/lib/escola/endereco";
 import { caminhoDoSiteParaAlumia, hostDaAlumia, rotaNaAlumia } from "@/lib/rede/alumia";
 import { arquivoNoChat, CHAT_ONION, caminhoDoSiteParaOChat, hashesDosScripts, hostDoChat, novoNonce, politicaDoChat, rotaNoChat } from "@/lib/rede/chat/origem";
@@ -262,6 +262,15 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     if (naEscola) {
       const url = request.nextUrl.clone();
       url.pathname = naEscola;
+      return NextResponse.redirect(url, 301);
+    }
+    // O aplicativo pede as disciplinas da Escola em /app/estudar/...: vão para o endereço novo com 301, como as rotas antigas
+    // do site. Não dá para deixar o redirect() da página resolver: em produção, atrás do Caddy, ele chega com o Location
+    // dobrado e a pessoa cai num endereço quebrado; o redirecionamento do proxy chega limpo.
+    const doApp = enderecoDoAppParaAEscola(pathname);
+    if (doApp) {
+      const url = request.nextUrl.clone();
+      url.pathname = doApp;
       return NextResponse.redirect(url, 301);
     }
   }

@@ -86,6 +86,24 @@ export function enderecoAntigoDaEscola(pathname: string): string | null {
   return `/${lang}${BASE_DAS_AULAS}/${area}/${slug}/${aula}`;
 }
 
+/**
+ * O endereço de uma disciplina, trilha ou aula da Escola PEDIDO PELO APLICATIVO (/<idioma>/app/estudar/...): o caminho novo
+ * em /escola/aulas, ou null quando a disciplina/trilha é do site e a tela continua no aplicativo. O proxy usa este mapa (301):
+ * em produção, atrás do Caddy, o redirect() da página chega com o Location dobrado e quebra o endereço; o do proxy chega limpo.
+ */
+export function enderecoDoAppParaAEscola(pathname: string): string | null {
+  const partes = pathname.split("/").filter(Boolean);
+  if (partes.length < 4 || partes.length > 6 || !IDIOMAS.includes(partes[0])) return null;
+  const [lang, secao, dentro, slug, trilha, aula] = partes;
+  if (secao !== "app" || dentro !== "estudar") return null;
+  if (trilha === undefined) return partes.length === 4 && areaNaEscola(slug) ? `/${lang}${BASE_DAS_AULAS}/${slug}` : null;
+  const area = areaDaTrilhaNaEscola(trilha);
+  if (!area) return null;
+  if (aula === undefined) return `/${lang}${BASE_DAS_AULAS}/${area}/${trilha}`;
+  if (FICAM_NO_SITE.has(aula) || !/^[a-z0-9-]+$/.test(aula)) return null;
+  return `/${lang}${BASE_DAS_AULAS}/${area}/${trilha}/${aula}`;
+}
+
 /** O caminho (sem idioma) é uma das páginas das aulas abertas da Escola (/escola/aulas e abaixo)? */
 export const caminhoDasAulasAbertas = (caminhoSemIdioma: string): boolean => {
   const c = caminhoSemIdioma.replace(/\/+$/, "");

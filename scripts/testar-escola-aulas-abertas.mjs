@@ -45,6 +45,15 @@ igual("trilha de outra disciplina fica", a.enderecoAntigoDaEscola(`/pt/trilhas/$
 igual("sem idioma, o proxy põe o idioma antes", a.enderecoAntigoDaEscola(`/trilhas/${trilhaDeMarxismo}`), null);
 igual("idioma estranho não vale", a.enderecoAntigoDaEscola("/xx/estantes/marxismo"), null);
 igual("a lista de /trilhas fica", a.enderecoAntigoDaEscola("/pt/trilhas"), null);
+igual("a disciplina pedida pelo aplicativo vai para a Escola", a.enderecoDoAppParaAEscola("/pt/app/estudar/marxismo"), "/pt/escola/aulas/marxismo");
+igual("a trilha pedida pelo aplicativo vai para debaixo da disciplina", a.enderecoDoAppParaAEscola(`/en/app/estudar/marxismo/${trilhaDeMarxismo}`), `/en/escola/aulas/marxismo/${trilhaDeMarxismo}`);
+igual("a aula pedida pelo aplicativo vai para a Escola", a.enderecoDoAppParaAEscola(`/pt/app/estudar/marxismo/${trilhaDeMarxismo}/uma-aula`), `/pt/escola/aulas/marxismo/${trilhaDeMarxismo}/uma-aula`);
+igual("o atalho ir do aplicativo também vai para a Escola", a.enderecoDoAppParaAEscola(`/pt/app/estudar/ir/${trilhaDeMarxismo}/uma-aula`), `/pt/escola/aulas/marxismo/${trilhaDeMarxismo}/uma-aula`);
+igual("a disciplina do site fica no aplicativo", a.enderecoDoAppParaAEscola("/pt/app/estudar/matematica"), null);
+igual("a trilha do site fica no aplicativo", a.enderecoDoAppParaAEscola(`/pt/app/estudar/matematica/${trilhaDoSite}`), null);
+igual("a aula do site fica no aplicativo", a.enderecoDoAppParaAEscola(`/pt/app/estudar/matematica/${trilhaDoSite}/uma-aula`), null);
+igual("a raiz do Estudar no aplicativo fica", a.enderecoDoAppParaAEscola("/pt/app/estudar"), null);
+igual("fora do aplicativo não vale", a.enderecoDoAppParaAEscola("/pt/estudar/marxismo"), null);
 igual("o caminho da estante", a.caminhoDaEstante("feminismo"), "/escola/aulas/feminismo");
 igual("o caminho da estante do site", a.caminhoDaEstante("matematica"), "/estantes/matematica");
 igual("o caminho da trilha pelo objeto", a.caminhoDaTrilha({ slug: trilhaDeMarxismo, area: "marxismo" }), `/escola/aulas/marxismo/${trilhaDeMarxismo}`);
@@ -68,6 +77,7 @@ igual("a Escola fechada continua indo para lá", endereco.caminhoDoSiteParaEscol
 const ler = (f) => fs.readFileSync(f, "utf8");
 const proxy = ler("proxy.ts");
 confere("o proxy manda o endereço antigo com 301", /enderecoAntigoDaEscola\(pathname\)/.test(proxy) && /NextResponse\.redirect\(url, 301\)/.test(proxy.slice(proxy.indexOf("enderecoAntigoDaEscola(pathname)"))));
+confere("o proxy manda o endereço do aplicativo com 301", /enderecoDoAppParaAEscola\(pathname\)/.test(proxy) && /NextResponse\.redirect\(url, 301\)/.test(proxy.slice(proxy.indexOf("enderecoDoAppParaAEscola(pathname)"))));
 confere("a porta usa a moldura pública nas aulas, também para militante", /caminhoDasAulasAbertas\(semIdioma\) \|\|/.test(ler("components/escola/PortaDaEscola.tsx")));
 for (const [f, padrao] of [
   ["components/DisciplineBrowser.tsx", /caminhoDaEstante\(card\.slug\)/],
