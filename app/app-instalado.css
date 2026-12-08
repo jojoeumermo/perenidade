@@ -186,6 +186,12 @@
   padding-bottom: calc(6rem + var(--recuo-baixo)) !important;
 }
 
+/* O painel tem a casca dele (barra de cima e de baixo): a folga de 3,75rem para a barra flutuante do app deixava um vazio
+   pontilhado acima do cabeçalho do painel. */
+:root[data-app]:not([data-leitor]) body:has(nav.pn-barra-baixo) main#conteudo {
+  padding-top: 0;
+}
+
 /* ───── O Início do aplicativo ───── */
 .app-inicio {
   max-width: 30rem;
